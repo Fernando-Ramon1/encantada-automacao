@@ -7,11 +7,14 @@
   },
   "scripts": {
     "start": "node ferramentas/local.mjs",
-    "test": "node ferramentas/verificar.mjs && node --test ensaios/revisao/testar-retomada.cjs ensaios/revisao/testar-fontes-pergunta.cjs ensaios/revisao/testar-parecer-fundamentado.cjs"
+    "test": "node ferramentas/verificar.mjs && node --test ensaios/revisao/testar-retomada.cjs ensaios/revisao/testar-fontes-pergunta.cjs ensaios/revisao/testar-parecer-fundamentado.cjs ferramentas/teste-provedor.mjs",
+    "ensaio": "node ferramentas/inferencia.mjs",
+    "test:opencode": "node ferramentas/teste-opencode.mjs"
   },
   "dependencies": {
-    "node-llama-cpp": "3.22.4",
     "@ffmpeg-installer/ffmpeg": "1.1.0",
-    "@ffprobe-installer/ffprobe": "2.1.2"
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "ajv": "^8.20.0",
+    "node-llama-cpp": "3.22.4"
   }
 }

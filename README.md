@@ -1,4 +1,6 @@
 # Encantada | Entrega interna de engenharia
+[Escolha a IA para executar pedidos](PROVEDORES.md) · OpenCode, Codex, GGUF local ou outro executor. Depois da instalação, use `npm run ensaio` para conferir as três etapas com um briefing fictício.
+
 **16 de dezembro de 2026 · Revisão de código e execução local**
 
 O projeto organiza pedidos de conteúdo por cliente e mantém o histórico de delegação, produção, revisão e decisão humana. Para começar, rode os comandos abaixo. Depois siga um pedido no laboratório e compare as decisões da gerência nos testes.

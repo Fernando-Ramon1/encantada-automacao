@@ -1,12 +1,12 @@
 {
   ".gitignore": "d03860f285784b48ea3d9a8dbb17cad407136ef89d9a7d45d1b02f92dec6edd0",
   "AGENTS.md": "77bda7ff4f9754e657972b6490ea11ee8cc425857f3517f932e652f5b642d043",
-  "package-lock.json": "7808df014da0965097b557cfb23975bdeb79d069149b53a320cb3a238e9bdace",
-  "package.json": "53841224577026a65593b022dab136d32c4a5cb8ab4cd896d027963e4f791405",
+  "package-lock.json": "1e16d189cc810c72c7bba183ab820fc550017fdfe2ea2cde43de902a6a0c8574",
+  "package.json": "d52e4a8c7fc8bc67628869f4ab0a00f7377a5f356d3cdc48981f4236ee2e98ac",
   "proveniencia.json": "b3eaa9e43a36063e779563b7efeeb1552063ea8824d5770b00aebe40ced57319",
-  "README.md": "5bbb4beaf7b5e0fc486f1ea01071cd174d1f8c8c8689a6d346b2355b31820754",
-  "ferramentas/inferencia.mjs": "3cb9c14622463fe36777018d7c96647c0e62e19735b2bc26b3a5db0fab929223",
-  "ferramentas/local.mjs": "53a9918e6afec99024da1eb7b1fb96514561466da5084b36735fca2ba5a47b35",
+  "README.md": "2acb31d8684d7cf686e243ec61c57096094b238816b6e317624ea5615a5179f0",
+  "ferramentas/inferencia.mjs": "8b602037f1c1dfcf2375393547d5557261d61197ed94bde2f8fadbed5df39757",
+  "ferramentas/local.mjs": "e5d4dd5ff89b250a29ead4670772b59b49fe7a7e757c71cb8e518c04032bc2ca",
   "ferramentas/somente-local.cjs": "c7624f873d17c0af6476738b9fd12d645c708c826b8dce853be61e9f71b92e19",
   "ferramentas/verificar.mjs": "3289c2e8c448a226c02aadf1490fdba8a51b9507b0ddf27577255faee6c44d57",
   "railway/caderno/historico-mensal.cjs": "c700a99ee3363573e566d752e6986c9a0fd748df211c2848177b777330fed293",
@@ -303,5 +303,10 @@
   "ensaios/alteracoes-locais/carteira-teste/work/multicliente/tarefas-citadas.cjs": "6ac99b7999785bfb367f1c54fb4d2acbd704448c9ce738cab8e09105584f0dfb",
   "ensaios/alteracoes-locais/carteira-teste/work/multicliente/texto-formulario.cjs": "77db19e47f5c364250023a177a2b5836981ce186ed8b6cca7b245149ccc16125",
   "ensaios/alteracoes-locais/carteira-teste/work/multicliente/trilha-pedido.cjs": "9e3f829096f774f119f6ebeb9dc6aeb9d34ac0ac9b7de8df2fb2590762f4f3ad",
-  "ensaios/alteracoes-locais/carteira-teste/work/multicliente/worker.cjs": "9b205b78b328b31eceffd03c89d4ea2f65b05e5b0fe2626418a756fb3455ff97"
+  "ensaios/alteracoes-locais/carteira-teste/work/multicliente/worker.cjs": "9b205b78b328b31eceffd03c89d4ea2f65b05e5b0fe2626418a756fb3455ff97",
+  "PROVEDORES.md": "c747f5ced93accc027db2ce496878bcbef6857bb1b364bfcbd6b099642278972",
+  "ferramentas/integrar-ia.mjs": "5b003bb84e7dd76bb18c31351d82a104e4c48098ddba8fb0954ae6087632d8b1",
+  "ferramentas/provedor.mjs": "4d2f17b07d9dc4297ff32d630de26122408272500fb3d87e8b846fb7148ca22c",
+  "ferramentas/teste-provedor.mjs": "bf9fe7ba4bfa34be0e5233eaba7945584298850e8238c9e2d69e1838a35b62cd",
+  "ferramentas/teste-opencode.mjs": "5b8d9418586e114497de8bb6e246b8ba6f7966c3a22f2c79ccbb992b8cad0d65"
 }

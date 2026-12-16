@@ -1,3 +1,4 @@
+import {integrar} from './integrar-ia.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -46,6 +47,7 @@ export async function abrir(nome='laboratorio'){
  const porta=listener.address().port;await new Promise(ok=>listener.close(ok));
  Object.assign(env,{PORT:String(porta),PILOT_STORE:dados,PREVIEW_PASSWORD:senha,PILOT_AUTH_HASH:createHash('sha256').update(auth).digest('hex'),PILOT_APRESENTACAO_DIR:path.join(dados,'apresentacao'),CODEX_HOME:path.join(sessao,'conectores-vazios')});
  const log=fs.openSync(path.join(sessao,'servidor.log'),'a');
+ integrar(app,nome,env);
  const proc=spawn(process.execPath,['--require',path.join(raiz,'ferramentas/somente-local.cjs'),servicos[nome]],{cwd:app,env,windowsHide:true,stdio:['ignore',log,log]});fs.closeSync(log);
  const url='http://127.0.0.1:'+porta,rota=nome==='laboratorio'?'/agentes':nome==='caderno'?'/':'/carteira';
  for(let i=0;i<150;i++){
