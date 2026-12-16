@@ -1,0 +1,5 @@
+const {schema,instrucao,conferir,resumir}=require('./parecer-fundamentado.cjs');
+function preparar(dados){return {prompt:instrucao+'\nA proposta está ausente ou teve falhas de completude. Confira os campos efetivamente entregues, os apontamentos estruturais e se a informação essencial está nas fontes. Se estiver, peça refação indicando-a; se não estiver, formule somente a pergunta necessária. A declaração do redator sobre uma falta não comprova ausência na base. Um título sozinho não cumpre a entrega. Não invente conteúdo para preencher o formato. Dados: '+JSON.stringify(dados),schema}}
+function concluir(dados,resposta){const r=conferir(dados,resposta);if(r.decisao==='seguir para revisão humana'&&dados.entregaVazia!==false)return {...r,decisao:'conferir parecer',falhas:[...r.falhas,'Entrega vazia não pode ser encaminhada']};return {...r,resumo:resumir(resposta)}}
+function executar(dados,inferir){const p=preparar(dados);return concluir(dados,inferir(p.prompt,p.schema))}
+module.exports={preparar,concluir,executar};

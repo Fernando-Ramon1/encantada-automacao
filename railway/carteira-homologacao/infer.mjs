@@ -1,0 +1,11 @@
+import {getLlama,LlamaChatSession} from 'node-llama-cpp';
+let input='';for await(const part of process.stdin)input+=part;
+const {prompt,schema}=JSON.parse(input);
+const llama=await getLlama({gpu:false,build:'never'});
+const model=await llama.loadModel({modelPath:'/app/model.gguf'});
+const grammar=await llama.createGrammarForJsonSchema(schema);
+const count=model.tokenize(prompt).length;
+const context=await model.createContext({contextSize:Math.min(32768,count+6000),threads:Math.min(6,llama.cpuMathCores||4)});
+const session=new LlamaChatSession({contextSequence:context.getSequence(),systemPrompt:'Escreva em português brasileiro para a equipe editorial. Responda somente com o objeto JSON solicitado. Respeite o escopo e as evidências. Não atribua aprovações.'});
+const answer=await session.prompt(prompt+'\nFormato dos campos: '+JSON.stringify(schema),{grammar,maxTokens:4600,temperature:0.25});
+process.stdout.write(JSON.stringify(JSON.parse(answer)));await llama.dispose();

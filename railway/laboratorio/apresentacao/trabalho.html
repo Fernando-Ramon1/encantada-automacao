@@ -1,0 +1,806 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Área de trabalho · Encantada</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#143e33;font:16px/1.5 "Segoe UI",Arial,sans-serif}header{background:#143d32;color:white}header div,main{max-width:1040px;margin:auto;padding:18px 26px}header div{display:flex;justify-content:space-between;align-items:center}header strong{font:25px Georgia}main{padding-top:26px}h1,h2{font-family:Georgia,serif;line-height:1.15;font-weight:500}h1{font-size:40px;margin:4px 0 14px}h2{font-size:24px;margin:6px 0 12px}a{color:#10513d}.nav{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 26px}.nav a{padding:8px 0}.painel{background:white;border:1px solid #becfc5;border-radius:9px;padding:22px;margin:16px 0}.linha{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{font-weight:600;display:block}select{display:block;max-width:100%;width:100%;font:inherit;border:1px solid #8ba79b;border-radius:4px;padding:9px;background:white;color:#15372e}.linha label{flex:1;min-width:180px}button,.principal{display:inline-block;background:#195741;color:white;border:0;border-radius:5px;font:600 16px "Segoe UI",sans-serif;padding:12px 17px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:wait}#retorno{background:#edf3e9;border-left:4px solid #6e906c;padding:10px 14px;margin-top:14px}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{padding:8px;text-align:left;border-bottom:1px solid #d6ded6}small{color:#4b6357}header small{color:#dcf0de}summary{cursor:pointer;font-weight:600}.gravado{margin:10px 0}#lista a{display:block;padding:6px 0}@media(max-width:600px){main,header div{padding:14px}.painel{padding:15px}h1{font-size:34px}.linha label{flex-basis:100%}}
+textarea,input[type=month]{display:block;padding:9px;border:1px solid #8ba79b;border-radius:4px;font:inherit}textarea{width:100%;min-height:76px;margin:4px 0 12px}#demanda .linha{margin-bottom:10px}#entrega{background:#f2f6ee;padding:14px;margin:14px 0}#entrega p{white-space:pre-wrap}#ultimos a{display:block;padding:6px 0}[hidden]{display:none!important}.atalho-pauta{font:inherit;padding:0;background:transparent;color:#17584a;text-align:left;text-decoration:underline;cursor:pointer;border:0}.atalho-pauta:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style><header><div><strong>Encantada</strong><span>__ATOR__</span></div></header><main><h1>Área de trabalho</h1><nav class="nav"><a href="/agentes"><strong>Ver agentes da agência</strong></a><a href="#novo">Novo pedido</a><a href="#existentes">Editar um planejamento existente</a><a href="#janeiro" data-exemplo-selma hidden>Editar janeiro da Selma</a><a href="/apresentar" data-exemplo-selma hidden>Abrir planejamento e revisar legendas</a><a href="/equipe">Criar vídeo com as fotos do projeto</a></nav>
+<section class="painel" id="exemplos-bia" hidden><h2>Exemplos para a apresentação</h2><p>Abra um pedido para acompanhar as etapas, comparar as versões e ler o parecer da gerência.</p><div class="nav"><a href="?demanda=c5051545-04be-4c41-933b-221fb6ab5a2d#entrega">Flow · Roteiro de Reel</a><a href="?demanda=3a065a8b-e5ca-46ed-b03b-321336a01cb4#entrega">MPSync · Planejamento de janeiro</a></div></section><section class="painel" id="novo"><h2>Novo pedido</h2><form id="demanda"><div class="linha"><label>Cliente<select id="cliente" required><option value="">Escolha o cliente</option></select></label><label>O que criar<select id="tipo"><option value="copy">Copy avulsa</option><option value="roteiro">Roteiro</option><option value="mensal">Planejamento mensal</option><option value="arte">Pedir ajuste em uma arte</option></select></label><label id="periodo" hidden>Mês<input id="mes" type="month" value="2027-01"></label></div><label for="brief">Pedido</label><textarea id="brief" required minlength="6" maxlength="8000" placeholder="O que o cliente precisa? Inclua canal, objetivo e o que já foi combinado."></textarea><div class="linha"><button id="enviar">Enviar pedido</button><small>O rascunho usa o acervo do cliente e fica disponível para sua revisão.</small></div></form><div id="entrega" role="status" hidden></div><details><summary>Meus pedidos</summary><div id="ultimos"></div></details></section>
+<section id="existentes" class="painel"><h2>Editar um planejamento existente</h2><div class="linha"><label>Cliente do planejamento<select id="historico-cliente"><option value="">Escolha o cliente</option></select></label><label>Mês do planejamento<select id="historico-mes"><option value="">Todos os meses</option></select></label></div><label>Planejamento<select id="historico-plano" disabled></select></label><p id="historico-coleta"></p><div id="historico-fonte"></div><form id="historico-editar" hidden><label>O que deve mudar?<textarea id="historico-pedido" required minlength="6" maxlength="8000" placeholder="Ex.: troque as datas da tarefa X e da tarefa Y."></textarea></label><button>Preparar versão para conferir</button></form><p id="historico-aviso" role="status"></p></section>
+<section class="painel" id="janeiro" data-exemplo-selma hidden><h2>Editar janeiro de Selma Cosso</h2><p>Escolha duas pautas. A troca fica salva na sua cópia do calendário, com as datas anteriores para conferência.</p><label>Planejamento de origem<select id="origem"></select></label><p id="revisoes"></p><form id="troca"><div class="linha"><label>Primeira pauta<select id="a"></select></label><label>Segunda pauta<select id="b"></select></label><button id="salvar">Trocar datas</button></div></form><p><button type="button" id="legenda">Pedir refação de legenda</button></p><div id="retorno" role="status" hidden></div><p id="link"></p><details><summary>Ver o calendário</summary><table><thead><tr><th>Data</th><th>Pauta</th><th>Formato</th></tr></thead><tbody id="cal"></tbody></table></details></section><section class="painel"><h2>Meus ajustes de planejamento</h2><div id="lista"></div></section></main><script>
+const el=id=>document.getElementById(id),bases=__CALENDARIO__,ator=__USUARIO__,uid=()=>crypto.randomUUID();
+el("exemplos-bia").hidden=ator!=="Bia"&&ator!=="Fernando";
+let doc=null,id=null,abrirChave=null,pendente=null;const opcoes=(id,fs)=>{el(id).replaceChildren(...fs.map(f=>new Option(String(f.id).padStart(2,"0")+" · "+f.data+" · "+f.titulo,f.id)))};
+function calendario(fs){const a=el("a").value,b=el("b").value;opcoes("a",fs);opcoes("b",fs);el("a").value=a||"1";el("b").value=b||"2";el("cal").replaceChildren(...[...fs].sort((a,b)=>a.data.localeCompare(b.data)).map(f=>{const tr=document.createElement("tr");for(const v of [f.data,f.titulo,f.formato])tr.insertCell().textContent=v;return tr}))}
+async function api(payload,id){const r=await fetch("/apresentar/pedido"+(id?"?id="+encodeURIComponent(id):""),payload?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}:{});const x=await r.json();if(!r.ok)throw Error(x.erro||"Pedido indisponível");return x}
+function aviso(t){el("retorno").hidden=false;el("retorno").textContent=t}
+function ancora(href,t){const a=document.createElement("a");a.href=href;a.textContent=t;return a}
+function mostrar(d){doc=d;id=d.id;if(d.baseEquipe){el("origem").value=d.baseEquipe;pendencias()}const v=d.versoes.at(-1);calendario(v.pautas);const url=new URL(location.href);url.searchParams.set("pedido",id);history.replaceState(null,"",url);el("link").replaceChildren(ancora("/apresentar?pedido="+id,"Abrir fichas, legendas e histórico desta cópia"));return v}
+async function listar(){const lista=(await api()).filter(x=>x.ator===ator);el("lista").replaceChildren(...lista.map(x=>ancora("?pedido="+x.id,new Date(x.em).toLocaleString("pt-BR")+" · "+x.ultima)));if(!lista.length)el("lista").textContent="Seus ajustes aparecerão aqui."}
+el("troca").onsubmit=async e=>{e.preventDefault();const a=el("a").value,b=el("b").value;if(a===b){aviso("Escolha duas pautas diferentes.");return}el("salvar").disabled=true;try{if(!doc){id||=uid();abrirChave||=uid();mostrar(await api({id,chave:abrirChave,abrir:true,baseEquipe:el("origem").value}))}const pedido="Troque as datas das pautas "+a+" e "+b;if(!pendente||pendente.pedido!==pedido)pendente={id,chave:uid(),versao:doc.versoes.at(-1).numero,pedido};const v=mostrar(await api(pendente));pendente=null;aviso("Versão "+v.numero+" salva por "+v.ator+". "+v.mudancas.map(m=>"Pauta "+m.id+": "+m.antes+" → "+m.depois).join(" · "));await listar()}catch(err){aviso(err.message)}finally{el("salvar").disabled=false}};
+function origem(){return bases.find(b=>b.chave===el("origem").value)}
+function pendencias(){const b=origem();el("revisoes").textContent=b?.pendentes.length?"Aguardam revisão humana: pautas "+b.pendentes.join(", ")+".":""}
+el("origem").replaceChildren(...bases.map(b=>new Option(b.nome,b.chave)));
+el("origem").onchange=()=>{doc=null;id=null;abrirChave=null;pendente=null;history.replaceState(null,"",location.pathname);el("retorno").hidden=true;el("link").replaceChildren();pendencias();calendario(origem().calendario)};
+el("legenda").onclick=async()=>{el("legenda").disabled=true;try{if(!doc){id||=uid();abrirChave||=uid();mostrar(await api({id,chave:abrirChave,abrir:true,baseEquipe:el("origem").value}))}location.href="/apresentar?pedido="+doc.id+"&editar=legenda"}catch(e){aviso(e.message);el("legenda").disabled=false}};
+if(bases.length){document.querySelectorAll("[data-exemplo-selma]").forEach(elemento=>{elemento.hidden=false});pendencias();calendario(origem().calendario)}(async()=>{try{const q=new URLSearchParams(location.search).get("pedido");if(q){const v=mostrar(await api(null,q));aviso("Versão "+v.numero+" · "+v.ator+" · "+v.tipo)}await listar()}catch(err){aviso(err.message)}})();
+const clientes=__CLIENTES__;clientes.forEach(c=>el("cliente").add(new Option(c.nome,c.id)));
+let acompanhando=null,intervalo=null,reenvio=null;
+el("tipo").onchange=()=>{el("periodo").hidden=el("tipo").value!=="mensal"};
+const entradaRoteiro=new URLSearchParams(location.search);
+if(entradaRoteiro.get('tipo')==='roteiro'&&clientes.some(c=>c.id===entradaRoteiro.get('cliente'))){
+ el('cliente').value=entradaRoteiro.get('cliente');el('tipo').value='roteiro';el('tipo').onchange();
+}
+async function demandas(body,id){const response=await fetch("/trabalho/pedidos"+(id?"?id="+encodeURIComponent(id):""),body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});const r=await response.json().catch(()=>{throw Object.assign(Error("Não foi possível abrir o pedido."),{status:response.status})});if(!response.ok)throw Object.assign(Error(r.erro||"Não foi possível abrir o pedido."),{status:response.status});return r}
+function par(t){const p=document.createElement("p");p.textContent=t;return p}
+function mostrarDirecaoDeArte(div,direcao){
+ if(!direcao)return;
+ const sec=document.createElement('section'),titulo=document.createElement('h4');
+ titulo.textContent='Direcionamento de arte';sec.append(titulo,par(direcao.estado));
+ if(direcao.material)sec.append(par(direcao.material));
+ if(direcao.composicao)sec.append(par(direcao.composicao));
+ if(direcao.parecer)sec.append(par('Parecer da Criação · '+direcao.parecer));
+ div.append(sec);
+}
+function mostrarConferenciaDasEtapas(div,etapas){
+ if(!etapas?.comprovadas?.length)return;
+ const detalhe=document.createElement('details'),resumo=document.createElement('summary');
+ resumo.textContent='Conferir as etapas e suas fontes';detalhe.append(resumo);
+ for(const item of etapas.comprovadas){
+  const titulo=document.createElement('h4');titulo.textContent=item.etapa;
+  detalhe.append(titulo,par(item.redacao));
+  const fonte=document.createElement('blockquote');fonte.textContent=item.trecho;detalhe.append(fonte,par([item.fonte,item.titulo].filter(Boolean).join(' · ')));
+ }
+ if(etapas.faltantes?.length)detalhe.append(par('Precisam de fonte: '+etapas.faltantes.join(', ')+'.'));
+ div.append(detalhe);
+}
+const hCliente=el('historico-cliente'),hMes=el('historico-mes'),hPlano=el('historico-plano'),hForm=el('historico-editar'),hFonte=el('historico-fonte'),hAviso=el('historico-aviso');
+clientes.forEach(c=>hCliente.add(new Option(c.nome,c.id)));
+for(let i=0;i<12;i++)hMes.add(new Option(new Intl.DateTimeFormat('pt-BR',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,i,1))),String(i+1).padStart(2,'0')));
+let fontesHistoricas=[],baseAberta=null,tentativaHistorica=null,consultaHistorica=0;
+function verOrigem(plano){
+ const sec=document.createElement('section');
+ sec.append(par(plano.origin+' · '+plano.source+(plano.at?' · coleta de '+new Date(plano.at).toLocaleDateString('pt-BR'):'')));
+ if(plano.estadoFonte)sec.append(par(plano.estadoFonte));
+ if(plano.text){const det=document.createElement('details'),rotulo=document.createElement('summary');rotulo.textContent='Texto disponível na fonte';det.append(rotulo,par(plano.text));sec.append(det)}
+ if(plano.rows.length){
+  const tabela=document.createElement('table'),cab=tabela.createTHead().insertRow();
+  for(const t of ['Tarefa','Título','Data registrada']){const th=document.createElement('th');th.textContent=t;cab.append(th)}
+  const corpo=tabela.createTBody();for(const r of plano.rows){const linha=corpo.insertRow();for(const v of [r.id,r.title,r.date||'Sem data'])linha.insertCell().textContent=v}
+  sec.append(tabela);
+ }else sec.append(par('Esta fonte permite uma revisão geral. Faltam tarefas com datas individualizadas para fazer uma troca.'));
+ return sec;
+}
+function filtrarPlanos(){
+ baseAberta=null;hForm.hidden=true;hFonte.replaceChildren();hAviso.textContent='';
+ const visiveis=fontesHistoricas.filter(p=>!hMes.value||p.meses.includes(hMes.value));
+ hPlano.replaceChildren(new Option('Escolha o planejamento',''),...visiveis.map(p=>new Option(p.origem+' · '+p.titulo+(p.avisoMes?' · mês a conferir':''),p.id)));
+ hPlano.disabled=!visiveis.length;
+ if(hCliente.value&&!visiveis.length)hAviso.textContent=hMes.value?'Nenhum planejamento identificado para esse mês. Escolha Todos os meses para consultar também as referências sem mês identificado.':'Nenhum planejamento localizado para este cliente.';
+}
+async function carregarPlanos(){
+ const vez=++consultaHistorica;const cliente=hCliente.value;hForm.hidden=true;hPlano.disabled=true;hPlano.replaceChildren();fontesHistoricas=[];hFonte.replaceChildren();baseAberta=null;
+ hAviso.textContent=cliente?'Consultando as fontes…':'';if(!cliente)return;
+ try{const r=await fetch('/trabalho/pedidos?planos='+encodeURIComponent(cliente));if(!r.ok)throw Error('Não foi possível consultar os planejamentos.');const lista=await r.json();if(vez!==consultaHistorica)return;fontesHistoricas=lista;filtrarPlanos()}
+ catch(e){if(vez===consultaHistorica)hAviso.textContent=e.message}
+}
+let revisaoBusca=0;
+async function consultarFontesRecentes(){
+ const vez=++revisaoBusca,cliente=hCliente.value;if(!cliente)return;
+ const agora=new Date(),periodo=agora.getFullYear()+'-'+(hMes.value||String(agora.getMonth()+1).padStart(2,'0'));
+ const estado=el('historico-coleta');estado.textContent='Consultando planejamentos no Dropbox e no eKyte…';
+ try{
+  const r=await fetch('/trabalho/pedidos?planos='+encodeURIComponent(cliente)+'&atuais='+periodo);if(!r.ok)throw Error();
+  const d=await r.json();if(vez!==revisaoBusca||cliente!==hCliente.value)return;
+  fontesHistoricas=[...d.planos,...fontesHistoricas.filter(p=>!d.planos.some(x=>x.id===p.id||(p.chaveOrigem&&x.chaveOrigem===p.chaveOrigem&&hPlano.value!==p.id)))];
+  const selecionado=hPlano.value;
+  if(!selecionado)filtrarPlanos();
+  else for(const p of d.planos.filter(p=>!hMes.value||p.meses.includes(hMes.value)))if(![...hPlano.options].some(o=>o.value===p.id))hPlano.add(new Option(p.origem+' · '+p.titulo+(p.avisoMes?' · mês a conferir':''),p.id));
+  estado.textContent='Dropbox · '+d.estados.dropbox+' | eKyte · '+d.estados.ekyte;
+ }catch{if(vez===revisaoBusca)estado.textContent='Consulta recente indisponível. Os registros do acervo continuam disponíveis.'}
+}
+let esperaBusca;
+function agendarConsulta(){
+ clearTimeout(esperaBusca);++revisaoBusca;
+ esperaBusca=setTimeout(consultarFontesRecentes,350);
+}
+hCliente.onchange=async()=>{const cliente=hCliente.value;++revisaoBusca;clearTimeout(esperaBusca);el('historico-coleta').textContent='';await carregarPlanos();if(cliente===hCliente.value)agendarConsulta()};
+hMes.onchange=()=>{filtrarPlanos();agendarConsulta()};
+async function abrirPlano(){
+ const vez=++consultaHistorica,cliente=hCliente.value,fonte=hPlano.value;hForm.hidden=true;hFonte.replaceChildren();baseAberta=null;hAviso.textContent='';
+ const item=fontesHistoricas.find(p=>p.id===fonte);if(!item)return;
+ if(item.pedido){hFonte.append(ancora('?demanda='+item.pedido+'#entrega','Abrir o planejamento e pedir alteração'));return}
+ try{const r=await fetch('/trabalho/pedidos?planos='+encodeURIComponent(cliente)+'&fonte='+encodeURIComponent(fonte));if(!r.ok)throw Error('Não foi possível abrir essa fonte.');const d=await r.json();if(vez!==consultaHistorica||hPlano.value!==fonte)return;
+  baseAberta={cliente,origemPlano:fonte,versaoBase:d.versao};if(item.avisoMes)hFonte.append(par(item.avisoMes));hFonte.append(verOrigem(d.plano));hForm.hidden=false;el('historico-pedido').value='';
+ }catch(e){if(vez===consultaHistorica)hAviso.textContent=e.message}
+}
+hPlano.onchange=abrirPlano;
+hForm.onsubmit=async e=>{e.preventDefault();if(!baseAberta)return;const botao=hForm.querySelector('button');botao.disabled=true;
+ const valor={...baseAberta,tipo:'historico',pedido:el('historico-pedido').value.trim()},assinatura=JSON.stringify(valor);
+ if(tentativaHistorica?.assinatura!==assinatura)tentativaHistorica={assinatura,id:uid()};
+ try{const r=await demandas({...valor,id:tentativaHistorica.id});location.href='?demanda='+r.id+'#entrega'}catch(err){hAviso.textContent=err.message;botao.disabled=false}};
+function mostrarEdicao(div,r){
+ function mostrarRecibo(destino,relatorio){
+  destino.replaceChildren(par(relatorio.complete?'Os dois prazos foram atualizados e conferidos no eKyte.':'A atualização dos dois prazos ficou pendente.'));
+  for(const linha of relatorio.rows)destino.append(par('#'+linha.id+' · '+linha.title+(linha.tituloAtual?' · título atual no eKyte: '+linha.tituloAtual:'')+' · antes '+linha.live+' · prazo conferido '+(linha.after||'indisponível')));
+  if(relatorio.note)destino.append(par(relatorio.note));
+ }
+ for(const [titulo,plano] of [['Antes da alteração',r.resultado.planoAnterior],['Depois da alteração',r.resultado.planoAtual]]){
+  if(!plano)continue;const d=document.createElement('details'),s=document.createElement('summary');s.textContent=titulo;d.append(s,verOrigem(plano));div.append(d);
+ }
+ if(r.resultado.planoAtual?.origin==='eKyte'&&r.resultado.datasAlteradas===2){
+  const btn=document.createElement('button'),recibo=document.createElement('div');btn.textContent='Conferir os prazos atuais no eKyte';div.append(btn,recibo);
+  if(r.resultado.reciboPrazos)mostrarRecibo(recibo,r.resultado.reciboPrazos);
+  btn.onclick=async()=>{btn.disabled=true;try{
+   const consulta=await demandas({id:r.id,versao:r.resultado.versao,conferirPrazosHistoricos:true});recibo.replaceChildren(par('Consulta de '+new Date(consulta.em).toLocaleString('pt-BR')));
+   for(const linha of consulta.linhas)recibo.append(par('#'+linha.id+' · '+linha.title+' · prazo no eKyte '+linha.live.slice(0,10)+' · proposto no piloto '+linha.day+(linha.divergente?' · alterado desde a fonte':'')));
+   if(consulta.token){
+    const confirmar=document.createElement('button');confirmar.type='button';confirmar.textContent='Confirmar atualização das duas tarefas no eKyte';recibo.append(confirmar);
+    confirmar.onclick=async()=>{
+     confirmar.disabled=true;btn.disabled=true;
+     try{mostrarRecibo(recibo,await demandas({id:r.id,versao:r.resultado.versao,token:consulta.token,confirmarPrazosHistoricos:true}))}
+     catch(e){recibo.append(par(e.message));confirmar.disabled=false}finally{btn.disabled=false}
+    };
+   }
+  }catch(e){recibo.replaceChildren(par(e.message))}finally{btn.disabled=false}};
+ }
+ if(r.ator!==ator)return;
+ const b=document.createElement('button');b.textContent=r.resultado.planoAtual?'Editar esta versão':'Reformular a alteração';
+ b.onclick=async()=>{hCliente.value=r.cliente;hMes.value='';await carregarPlanos();hPlano.value=r.resultado.planoAtual?'edicao-'+r.id:r.origemPlano;await abrirPlano();el('existentes').scrollIntoView();el('historico-pedido').focus()};div.append(b);
+}
+async function ultimos(){const xs=await demandas();el("ultimos").replaceChildren(...xs.map(x=>ancora("?demanda="+x.id+"#novo",x.nome+" · "+x.tipo+" · "+x.estado)));if(!xs.length)el("ultimos").textContent="Seus próximos pedidos ficarão aqui."}
+async function supervisao(){
+ const painel=document.createElement('section');painel.className='painel';
+ const h=document.createElement('h2');h.textContent='Pedidos recentes da equipe';painel.append(h);
+ el('novo').before(painel);
+ const resposta=await fetch('/trabalho/pedidos?equipe=1');
+ if(!resposta.ok){painel.append(par('Não foi possível consultar os pedidos da equipe.'));return}
+ const pedidos=await resposta.json();
+ if(!pedidos.length){painel.append(par('Ainda não há pedidos da Aline ou da Bia neste laboratório.'));return}
+ const lista=document.createElement('ul');
+ const selecionar=(titulo,opcoes)=>{
+  const rotulo=document.createElement('label'),campo=document.createElement('select');
+  rotulo.textContent=titulo;campo.add(new Option('Todos',''));
+  for(const valor of [...new Set(opcoes)].sort())campo.add(new Option(valor,valor));
+  rotulo.append(campo);painel.append(rotulo);return campo;
+ };
+ const cliente=selecionar('Cliente',pedidos.map(x=>x.nome)),autor=selecionar('Quem pediu',pedidos.map(x=>x.ator));
+ const mostrar=()=>{
+  lista.replaceChildren();
+  for(const x of pedidos.filter(x=>(!cliente.value||x.nome===cliente.value)&&(!autor.value||x.ator===autor.value))){
+   const linha=document.createElement('li'),url=x.tipo==='vídeo'?'/equipe?demanda='+x.id+'#rodada-'+x.rodada:'?demanda='+x.id+'#entrega';
+   linha.append(ancora(url,x.nome+' · '+x.ator+' · '+new Date(x.em).toLocaleString('pt-BR')+' · '+x.estado),par(x.pedido));
+   if(x.entrega)linha.append(par(x.entrega));
+   if(x.conferidaPor)linha.append(par('Versão atual conferida por '+x.conferidaPor));
+   lista.append(linha);
+  }
+  if(!lista.children.length){const aviso=document.createElement('li');aviso.textContent='Nenhum pedido para estes filtros.';lista.append(aviso)}
+ };
+ cliente.onchange=autor.onchange=mostrar;painel.append(lista);mostrar();
+}
+if(ator==='Fernando')supervisao().catch(()=>{});
+function destacarMudanca(antes,depois,rotulos=['Antes','Depois']){
+ const separar=s=>String(s||'').match(/[\p{L}\p{N}\p{M}]+|\s+|[^\p{L}\p{N}\p{M}\s]/gu)||[];
+ const a=separar(antes),b=separar(depois);
+ let inicio=0,fim=0;
+ while(inicio<a.length&&inicio<b.length&&a[inicio]===b[inicio])inicio++;
+ while(fim<a.length-inicio&&fim<b.length-inicio&&a[a.length-1-fim]===b[b.length-1-fim])fim++;
+ const meioA=a.slice(inicio,a.length-fim),meioB=b.slice(inicio,b.length-fim);
+ const iguaisA=new Set(),iguaisB=new Set();
+ if(meioA.length&&meioB.length&&(meioA.length+1)*(meioB.length+1)<=250000){
+  const largura=meioB.length+1,comprimentos=new Uint32Array((meioA.length+1)*largura);
+  for(let i=meioA.length-1;i>=0;i--)for(let j=meioB.length-1;j>=0;j--){
+   const pos=i*largura+j;
+   comprimentos[pos]=meioA[i]===meioB[j]?1+comprimentos[pos+largura+1]:Math.max(comprimentos[pos+largura],comprimentos[pos+1]);
+  }
+  let i=0,j=0;
+  while(i<meioA.length&&j<meioB.length){
+   if(meioA[i]===meioB[j]){iguaisA.add(i++);iguaisB.add(j++);}
+   else if(comprimentos[(i+1)*largura+j]>=comprimentos[i*largura+j+1])i++;
+   else j++;
+  }
+ }
+ const bloco=(nome,lista,meio,iguais,tag)=>{
+  const p=par((nome?nome+'\n':'')+lista.slice(0,inicio).join(''));
+  for(let i=0;i<meio.length;){
+   const comeco=i,igual=iguais.has(i++);
+   while(i<meio.length&&iguais.has(i)===igual)i++;
+   const trecho=meio.slice(comeco,i).join('');
+   if(igual)p.append(document.createTextNode(trecho));
+   else{const marca=document.createElement(tag);marca.textContent=trecho;p.append(marca)}
+  }
+  p.append(document.createTextNode(lista.slice(lista.length-fim).join('')||(!lista.length?'—':'')));
+  return p;
+ };
+ return [bloco(rotulos[0],a,meioA,iguaisA,'del'),bloco(rotulos[1],b,meioB,iguaisB,'ins')];
+}
+function camposDaProposta(evento,outra){
+ const campos={...evento.campos};
+ for(const [campo,rotulo] of [['telas','Story'],['laminas','Lâmina']]){
+  const cortes=evento.estrutura?.[campo];
+  if(!Array.isArray(cortes)||!cortes.length||!cortes.every(n=>Number.isInteger(n)&&n>=0)||typeof campos[campo]!=='string')continue;
+  if(outra?.campos?.[campo]&&!outra.estrutura?.[campo])continue;
+  const texto=campos[campo],partes=[];let pos=0;
+  for(const n of cortes){partes.push(texto.slice(pos,pos+n));pos+=n+2}
+  if(pos-2!==texto.length||partes.join('\n\n')!==texto)continue;
+  delete campos[campo];
+  partes.forEach((parte,i)=>{campos[rotulo+' '+(i+1)]=parte});
+ }
+ return campos;
+}
+function tempoDaChamada(atividade){
+ const duracao=Date.parse(atividade.em)-Date.parse(atividade.inicio);
+ if(!Number.isFinite(duracao)||duracao<0)return '';
+ const formatar=ms=>{
+  const s=Math.floor(ms/1000);
+  return s<60?s+' s':Math.floor(s/60)+' min '+s%60+' s';
+ };
+ if(atividade.fase==='em fila')return 'Espera desta chamada até o último registro: '+formatar(duracao)+'.';
+ if(!Number.isFinite(atividade.filaMs)||atividade.filaMs<0||atividade.filaMs>duracao)return '';
+ return 'Nesta chamada até o último registro: '+formatar(atividade.filaMs)+' em fila e '+formatar(duracao-atividade.filaMs)+' em execução.';
+}
+function trilhaPedido(r){
+ const section=document.createElement("section"),h=document.createElement("h3"),lista=document.createElement("ol");
+ h.textContent="Acompanhar este pedido";section.append(h);
+ if(!r.resultado&&r.etapas?.length){
+  const ultima=r.etapas.at(-1);
+  const pauta=r.tipo==='mensal'&&/^(?:Conferindo a |Revisando a |Devolveu a |Entregou a candidata da |Terminou a conferência da |Manteve a versão anterior da )pauta (\d+)\b/u.exec(ultima.acao);
+  let etapa=ultima.acao;
+  if(pauta){
+   const proposta=r.etapas.findLast(e=>Object.hasOwn(e.campos||{},'Estratégia')&&Object.hasOwn(e.campos,'Pauta '+pauta[1]));
+   const total=Object.keys(proposta?.campos||{}).filter(k=>/^Pauta \d+$/.test(k)).length;
+   if(total>=Number(pauta[1]))etapa=pauta[0]+' de '+total+etapa.slice(pauta[0].length);
+  }
+  const resumo=document.createElement('p'),rotulo=document.createElement('strong');
+  rotulo.textContent='Última etapa registrada';resumo.append(rotulo,document.createTextNode(' · '+ultima.responsavel+' · '+etapa));section.append(resumo);
+  const fases={'em fila':'aguardando a vez','carregando modelo':'carregando o modelo','preparando contexto':'preparando as instruções e referências','lendo entrada':'lendo as instruções e referências','gerando':'gerando a resposta'};
+  const atividade=r.atividade,instante=Date.parse(atividade?.em);
+  if(Object.hasOwn(fases,atividade?.fase)&&instante>=Date.parse(ultima.em)){
+   const horario=new Date(instante).toLocaleTimeString('pt-BR');
+   const n=atividade.chamadasAntes;
+   const fila=atividade.fase==='em fila'&&Number.isInteger(n)&&n>0?' · '+n+(n===1?' chamada do modelo à frente':' chamadas do modelo à frente'):'';
+   const leitura=atividade.fase==='lendo entrada'&&Number.isSafeInteger(atividade.tokensDeEntrada)&&atividade.tokensDeEntrada>0?' · '+atividade.tokensDeEntrada.toLocaleString('pt-BR')+' tokens de entrada contabilizados':'';
+   const agente=atividade.papel?' · '+atividade.papel:'';
+   section.append(par('Último registro do modelo às '+horario+agente+' · '+fases[atividade.fase]+fila+leitura+'.'));
+   const tempo=tempoDaChamada(atividade);
+   if(tempo)section.append(par(tempo));
+  }
+ }
+ if(!r.resultado&&r.calendarioEmPreparacao?.length){
+  const h=document.createElement('h4'),pautas=document.createElement('ol');
+  h.textContent='Calendário em preparação';
+  for(const {data,titulo} of r.calendarioEmPreparacao){
+   const item=document.createElement('li');
+   item.textContent=data.split('-').reverse().join('/')+' · '+titulo;
+   pautas.append(item);
+  }
+  section.append(h,par('Primeira distribuição da Redação. As datas e os temas podem mudar durante a revisão.'),pautas);
+ }
+ section.append(lista);
+ const eventos=[{em:r.em,responsavel:r.ator,acao:"Enviou o pedido"},...(r.etapas||[])];
+ if(r.resultado?.fim&&!r.resultado.conferencia)eventos.push({em:r.resultado.fim,responsavel:"Sistema",acao:r.resultado.estado==="Interrompido"?"Execução interrompida":"Resultado disponível · "+r.resultado.estado});
+ let versaoAnterior=null;
+ const legendasAnteriores=new Set(),hashesDeLegenda=new Map();
+ for(const e of eventos){
+  const item=document.createElement("li"),quem=document.createElement("strong");
+  const avaliada=/^Versão ([\da-f-]{36}) · /u.exec(e.acao);
+  if(avaliada){
+   item.id='parecer-'+avaliada[1];
+   if(location.hash==='#'+item.id&&!document.getElementById(item.id))requestAnimationFrame(()=>{if(item.isConnected)item.scrollIntoView({block:'center'})});
+  }
+  quem.textContent=e.responsavel;item.append(quem,document.createTextNode(" · "+e.acao+" · "+new Date(e.em).toLocaleTimeString("pt-BR")));
+  if(e.campos?.abertura&&e.campos?.corpo)legendasAnteriores.add([e.campos.abertura,e.campos.corpo,e.campos.final].filter(Boolean).join('\n\n'));
+  if(avaliada&&e.revisaoLegenda?.versao===avaliada[1]&&/^[a-f0-9]{64}$/u.test(e.revisaoLegenda.textoSha256)){
+   const candidatas=[...legendasAnteriores],det=document.createElement('details'),sum=document.createElement('summary'),texto=par('');
+   if(r.resultado?.versao===avaliada[1]&&r.resultado.texto)candidatas.push(r.resultado.texto);
+   sum.textContent='Ler a legenda avaliada neste parecer';det.dataset.etapa='legenda-'+avaliada[1];texto.style.whiteSpace='pre-wrap';det.append(sum,texto);item.append(det);
+   det.ontoggle=async()=>{
+    if(!det.open||texto.textContent)return;
+    try{
+     for(const candidata of candidatas){
+      if(!hashesDeLegenda.has(candidata))hashesDeLegenda.set(candidata,crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidata)).then(bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')));
+      if(await hashesDeLegenda.get(candidata)===e.revisaoLegenda.textoSha256){texto.textContent=candidata;return}
+     }
+     texto.textContent='O texto registrado para esta versão não corresponde ao recibo do parecer.';
+    }catch{texto.textContent='Não foi possível conferir a legenda com o recibo deste parecer.'}
+   };
+  }
+  const versao=e.campos&&Object.keys(e.campos).some(k=>['abertura','corpo','laminas','telas'].includes(k)||/^Pauta \d+$/.test(k));
+  if(e.campos&&!versao){
+   const det=document.createElement('details'),sum=document.createElement('summary');
+   sum.textContent=/^Rascunho da pauta \d+ de \d+ · aguardando conferência$/u.test(e.acao)?'Ler rascunho da pauta':e.responsavel==='Direção de arte'&&e.campos['Pedido usado na composição']?'Ver o que a Direção de arte recebeu e propôs':'Ver conferência';det.append(sum);
+   for(const [chave,valor] of Object.entries(e.campos)){
+    if(valor==null||valor==='')continue;
+    if(chave==='comparacaoDaPauta'&&Array.isArray(valor.alteracoes)){
+     sum.textContent=valor.emRevisao?'Comparar a refação em revisão':valor.aplicada?'Comparar a correção aplicada':'Comparar a candidata devolvida';
+     const nomes={titulo:'Título',copy:'Copy',roteiro:'Roteiro',imagem:'Direção de imagem',acao:'Ação',objetivo:'Objetivo',validar:'A validar'};
+     for(const alteracao of valor.alteracoes){
+      const h=document.createElement('h4');h.textContent=(alteracao.numero?'Pauta '+alteracao.numero+' · ':'')+(nomes[alteracao.campo]||alteracao.campo);
+      det.append(h,...destacarMudanca(alteracao.antes,alteracao.candidata,
+       valor.emRevisao?['Versão anterior','Proposta em revisão']:valor.aplicada?['Versão anterior','Versão aplicada']:['Versão mantida','Candidata devolvida']));
+     }
+     continue;
+    }
+    if(chave==='Versão da legenda recebida'&&r.etapas.some(p=>p.responsavel==='Gerência de Marketing'&&p.revisaoLegenda?.versao===valor&&p.acao.startsWith('Versão '+valor+' · '))){
+     det.append(ancora('#parecer-'+valor,'Consultar o parecer da legenda recebida'));continue;
+    }
+    const listaDeCasos=chave==='casos'&&e.acao==='Conferiu os exemplos solicitados';
+    const listaDeTrechos=chave==='passagens'&&(e.acao.startsWith('Conferiu os trechos da proposta ')||e.acao.startsWith('Terminou a conferência da pauta '));
+    if((listaDeCasos||listaDeTrechos)&&Array.isArray(valor)){
+     for(const reg of valor){
+      const nome=listaDeCasos?reg.caso:String(reg.campo).replace(/^(story|lamina)(\d+)$/,(_,tipo,n)=>(tipo==='story'?'Story ':'Lâmina ')+(Number(n)+1));
+      const h=document.createElement('b');h.textContent=nome+' · '+({editorial:'orientação editorial',sustentada:'com evidência',pendente:'precisa de conferência'}[reg.estado]||reg.estado);
+      det.append(h);if(reg.passagem)det.append(par(reg.passagem));
+      if(reg.fonte&&reg.trecho){const q=document.createElement('blockquote');q.textContent=reg.trecho;det.append(par([reg.fonte,reg.documento].filter(Boolean).join(' · ')),q)}
+      if(reg.motivo)det.append(par(reg.motivo));
+     }
+     continue;
+    }
+    if(e.acao==='Conferiu a documentação por etapa'&&Array.isArray(valor)){
+     if(chave==='comprovadas'){
+      for(const registro of valor){
+       const titulo=document.createElement('strong'),citacao=document.createElement('blockquote');
+       titulo.textContent=registro.etapa+' · '+registro.titulo;
+       citacao.textContent=registro.trecho;
+       det.append(titulo,par(registro.redacao),citacao);
+      }
+      continue;
+     }
+     if(chave==='faltantes'){
+      if(valor.length)det.append(par('Falta localizar documentação para '+valor.join(', ')+'.'));
+      continue;
+     }
+    }
+    const rotulo=document.createElement('strong');rotulo.textContent=chave;det.append(rotulo,par(typeof valor==='string'?valor:JSON.stringify(valor,null,2)));
+   }
+   det.dataset.etapa=String(lista.children.length);item.append(det);
+  }
+  if(versao){const det=document.createElement("details"),sum=document.createElement("summary");
+   const atual=camposDaProposta(e,versaoAnterior),anterior=versaoAnterior&&camposDaProposta(versaoAnterior,e);
+   const campos=Object.keys({...anterior,...atual}).filter(k=>(anterior?.[k]||"")!==(atual[k]||""));
+   sum.textContent=anterior?(campos.length?"Comparar mudanças ("+campos.length+")":"Texto mantido na revisão"):"Ler a primeira proposta";det.append(sum);
+   for(const k of (anterior?campos:Object.keys(atual))){const label=document.createElement("b");label.textContent=k;det.append(label);if(anterior)det.append(...destacarMudanca(anterior[k],atual[k]));else det.append(par(atual[k]||"—"))}
+   if(anterior){
+    const completa=document.createElement('details'),ver=document.createElement('summary');ver.textContent='Ler as duas versões completas';completa.dataset.etapa=lista.children.length+"-versoes";completa.append(ver);
+    for(const [nome,valores] of [['Antes',anterior],['Depois',atual]]){const h=document.createElement('h4');h.textContent=nome;completa.append(h);for(const [campo,valor] of Object.entries(valores)){const b=document.createElement('b');b.textContent=campo;completa.append(b,par(valor||'—'))}}
+    det.append(completa);
+   }
+   det.dataset.etapa=String(lista.children.length);item.append(det);
+   if(e.acao!=='Tentativa de refação recusada')versaoAnterior=e;
+  }lista.append(item)
+ }if(!r.resultado){
+  const estados={'em fila':'Aguardando a vez no executor','carregando modelo':'Carregando o modelo','preparando contexto':'Preparando o contexto','lendo entrada':'Lendo as informações da etapa','gerando':'Modelo em execução','concluída':'Chamada do modelo concluída','falha':'Falha na chamada do modelo'};
+  if(r.atividade&&estados[r.atividade.fase])section.append(par(estados[r.atividade.fase]+' · último registro às '+new Date(r.atividade.em).toLocaleTimeString('pt-BR')));
+  section.append(par("Atualização automática enquanto este pedido estiver em andamento."));
+ }return section
+}
+function mostrarConferenciaHumana(div,r){
+ const registros=r.conferenciasHumanas||[];
+ if(!registros.length&&!r.hashParaConferir)return;
+ const sec=document.createElement('details'),sum=document.createElement('summary');
+ sum.textContent='Conferência da equipe';sec.append(sum);
+ for(const registro of registros){
+  const atual=registro.atual;
+  const linha=par((atual?'Esta versão':'Versão '+registro.versao)+' · conferida por '+registro.autor+' em '+new Date(registro.em).toLocaleString('pt-BR'));
+  sec.append(linha);if(registro.nota)sec.append(par(registro.nota));
+  if(registro.textoAnterior){const detalhe=document.createElement('details'),titulo=document.createElement('summary');titulo.textContent='Ler o texto conferido';detalhe.append(titulo,par(registro.textoAnterior));sec.append(detalhe)}
+ }
+ if(r.hashParaConferir&&!registros.some(x=>x.hash===r.hashParaConferir&&x.autor===ator)){
+  const form=document.createElement('form'),label=document.createElement('label'),nota=document.createElement('textarea'),botao=document.createElement('button');
+  label.textContent='Observação sobre esta versão (opcional)';nota.maxLength=4000;label.append(nota);botao.textContent='Registrar que conferi esta versão';
+  form.append(label,botao);form.onsubmit=async e=>{
+   e.preventDefault();botao.disabled=true;
+   try{await demandas({id:r.id,conferirEntrega:{hash:r.hashParaConferir,versao:r.resultado.versao,nota:nota.value}});await acompanharPedido(r.id);el('entrega').querySelector('details[data-conferencia]')?.setAttribute('open','')}
+   catch(erro){botao.disabled=false;form.append(par(erro.message))}
+  };sec.append(form);
+ }
+ sec.dataset.conferencia='';div.append(sec);
+}
+function responderPendencia(div,r,pauta){
+ const transcrever=r.resultado?.estado==="Aguardando informação"; if(r.ator!==ator||(!transcrever&&!r.resultado?.versao))return;
+ const form=document.createElement("form"),label=document.createElement("label"),input=document.createElement("textarea"),botao=document.createElement("button");
+ const rotulos={contexto:"Complete seu pedido",descricaoVisual:"Descreva as cenas que devo considerar"};
+ label.textContent=transcrever?(rotulos[r.resultado.tipoPendencia]||"Transcrição ou trecho do vídeo"):"O que você quer alterar nesta versão?";label.append(input);input.required=true;input.minLength=6;input.maxLength=8000;
+ if(transcrever&&r.resultado.tipoPendencia==='contexto'&&r.resultado.etapasConferidas?.faltantes?.length)input.placeholder='Cole o trecho da fonte ou indique a etapa que deseja retirar.';
+ botao.textContent=transcrever?"Continuar este pedido":"Pedir alteração";form.append(label,botao);if(transcrever)div.append(form);else{const det=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Alterar esta versão";det.append(sum,form);div.append(det)}
+ if(pauta){
+  label.firstChild.textContent='Fonte ou material conferido pela equipe';
+  input.placeholder='Para localizar um áudio ou vídeo, informe o nome com a extensão ou o caminho no Dropbox, em uma linha própria. Você também pode colar a transcrição ou descrever o que conferiu na imagem.';
+  input.maxLength=7800;
+  form.parentElement.querySelector('summary').textContent='Informar o material desta pauta';
+  botao.textContent='Revisar esta pauta com o material';
+ }
+ let tentativa;
+ form.onsubmit=async e=>{e.preventDefault();botao.disabled=true;const pedido=input.value.trim();
+ const instrucao=pauta?'Na pauta '+pauta.numero+', atualize somente '+pauta.campos+' com a informação enviada pela equipe.\n'+pedido:pedido;
+ if(tentativa?.pedido!==instrucao)tentativa={id:uid(),pedido:instrucao};
+ try{const novo=await demandas({...tentativa,...(transcrever?{respondeA:r.id}:{revisa:r.id}),cliente:r.cliente,tipo:r.tipo,mes:r.mes});location.href="?demanda="+novo.id+"#novo"}
+ catch(erro){div.append(par(erro.message));botao.disabled=false}};
+}
+function agendarAtualizacaoDoPedido(id,espera){
+ intervalo=setTimeout(async()=>{
+  if(id!==acompanhando)return;
+  try{await acompanharPedido(id)}catch(e){
+   if(id!==acompanhando)return;
+   const entrega=el('entrega');
+   let aviso=entrega.querySelector('[data-aviso-consulta]');
+   if(!aviso){aviso=par('');aviso.dataset.avisoConsulta='';entrega.append(aviso)}
+   if([401,403,404].includes(e.status)){aviso.textContent=e.message;return}
+   aviso.textContent='A conexão falhou. Tentando recuperar as etapas do pedido.';
+   agendarAtualizacaoDoPedido(id,Math.min(espera*2,30000));
+  }
+ },espera);
+}
+function textoDaEntrega(saida){
+ const texto=saida.erro||saida.texto||"O pedido precisa de informação adicional.";
+ if(saida.ritmo){
+  const r=saida.ritmo,sec=document.createElement('section'),det=document.createElement('details'),sum=document.createElement('summary');
+  sum.textContent='Conferir duração do roteiro';
+  det.append(sum,par(r.palavras+' palavras de fala para '+r.segundos+' segundos. A leitura precisa de pelo menos '+r.palavrasPorMinuto+' palavras por minuto, antes de incluir pausas. Confira o tempo com a locução.'));
+  sec.append(par(texto),det);return sec;
+ }
+ const marca=/(?:^|\n\n)Stories\r?\n(?=Tela 1\r?\n)/u.exec(texto);
+ if(!marca)return par(texto);
+ const telas=texto.slice(marca.index+marca[0].length).split(/(?:^|\n\n)Tela (\d+)\r?\n/u);
+ if(telas[0]||telas.length<3)return par(texto);
+ const sec=document.createElement('section'),lista=document.createElement('ol');
+ const principal=texto.slice(0,marca.index);
+ if(principal)sec.append(par(principal));
+ const titulo=document.createElement('h4');titulo.textContent='Stories';sec.append(titulo,lista);
+ for(let i=1;i<telas.length;i+=2){
+  if(Number(telas[i])!==(i+1)/2||!telas[i+1]?.trim())return par(texto);
+  const tela=document.createElement('li');
+  tela.append(par(telas[i+1]));tela.style.whiteSpace='pre-wrap';lista.append(tela);
+ }
+ return sec;
+}
+function mostrarDadosConferidos(div, pedido) {
+ const dados=pedido.dadosConferidos||[],saida=pedido.resultado;
+ const registros=new Map(),atribuicoes=new Map();
+ for(const evento of pedido.etapas||[]){
+  const c=evento.campos;
+  if(evento.acao==='Distinguiu o crédito da legenda dos demais campos'&&saida?.versao&&c?.versaoDaConferencia===saida.versao&&c.credito&&c.formulario&&c.campoDoFormulario&&Array.isArray(c.outrosRegistros)){
+   atribuicoes.set(JSON.stringify([c.formulario,c.campoDoFormulario,c.credito]),c);
+  }
+  if(evento.acao!=='Conferiu a descrição do modelo no briefing deste pedido'||!saida?.versao||c?.versaoDaConferencia!==saida.versao)continue;
+  if(!c.passagem?.trim()||!saida.texto?.includes(c.passagem)||!c.trechoDoBriefing?.trim()||!pedido.pedido?.includes(c.trechoDoBriefing))continue;
+  registros.set(c.passagem,c.trechoDoBriefing);
+ }
+ if (!dados.length&&!registros.size&&!atribuicoes.size) return;
+ const detalhes = document.createElement("details");
+ const titulo = document.createElement("summary");
+ titulo.textContent = "Conferência dos dados da legenda";
+ detalhes.append(titulo);
+ for (const dado of dados) {
+  const registro = document.createElement("div");
+  registro.className = "dado-conferido";
+  registro.append(par(dado.passagem), par("Formulário " + dado.formulario + " · " + dado.campo), par(dado.trecho));
+  detalhes.append(registro);
+ }
+ for(const c of atribuicoes.values()){
+  const bloco=document.createElement('section'),titulo=document.createElement('strong');
+  titulo.textContent='Crédito na legenda de origem';
+  bloco.append(titulo,par(c.formato+' · formulário '+c.formulario+', campo '+c.campoDoFormulario),par(c.credito));
+  for(const outro of c.outrosRegistros.filter(r=>r.credito&&r.credito.toLocaleLowerCase('pt-BR')!==c.credito.toLocaleLowerCase('pt-BR'))){
+   bloco.append(par('Crédito diferente no formulário '+outro.formulario+', campo '+outro.campo+' · '+outro.credito));
+  }
+  detalhes.append(bloco);
+ }
+ for(const [passagem,trecho] of registros){
+  const registro=document.createElement('div');registro.className='dado-conferido';
+  const fonte=document.createElement('strong');fonte.textContent='Descrição informada no pedido';
+  const citacao=document.createElement('blockquote');citacao.textContent=trecho;
+  registro.append(par(passagem),fonte,citacao);detalhes.append(registro);
+ }
+ div.append(detalhes);
+}
+function compararComPedidoAnterior(atual){
+ const sec=document.createElement('details'),sum=document.createElement('summary'),conteudo=document.createElement('div');
+ sum.textContent='Comparar com a entrega anterior';sec.append(sum,conteudo);
+ let carregando=false,pronto=false;
+ sec.ontoggle=async()=>{
+  if(!sec.open||carregando||pronto)return;
+  carregando=true;conteudo.replaceChildren(par('Carregando a versão anterior…'));
+  try{
+   const anterior=await demandas(null,atual.revisa);
+   if(anterior.id!==atual.revisa||anterior.cliente!==atual.cliente||!anterior.resultado?.versao||anterior.resultado.versao!==atual.versaoBase)throw Error('Não foi possível confirmar a versão que deu origem a esta edição.');
+   conteudo.replaceChildren(par('Pedido de '+atual.ator+' · '+atual.pedido));
+   function campos(r){
+    const cal=r.calendario;
+    if(!cal?.fichas)return {'Entrega':r.texto||''};
+    const c={'Estratégia':cal.estrategia||'','Leitura do Reportei':cal.leituraReportei||''};
+    if(cal.conferenciaDaEstrategia)c['Período a conferir']=cal.conferenciaDaEstrategia.motivo;
+    for(const f of cal.fichas){
+     const linhas=[[f.data,f.horario,f.titulo].filter(Boolean).join(' · '),...f.detalhes.map(d=>d.rotulo+' — '+d.texto),...(f.pendenciasDocumentais||[]).map(p=>p.campo+' — '+p.passagem+'\n'+p.motivo)];
+     c['Pauta '+f.numero]=linhas.join('\n');
+    }
+    return c;
+   }
+   const a=campos(anterior.resultado),b=campos(atual.resultado);
+   const alterados=Object.keys({...a,...b}).filter(k=>a[k]!==b[k]);
+   if(!alterados.length)conteudo.append(par('Os campos de texto da entrega foram preservados.'));
+   for(const k of alterados){
+    const detalhe=document.createElement('details'),titulo=document.createElement('summary');titulo.textContent=k;detalhe.append(titulo,...destacarMudanca(a[k]||'',b[k]||''));conteudo.append(detalhe);
+   }
+   const integra=document.createElement('details'),abrir=document.createElement('summary');
+   abrir.textContent='Ler as duas entregas completas';integra.append(abrir);
+   for(const [nome,origem] of [['Antes',anterior],['Depois',atual]]){
+    const h=document.createElement('h4');h.textContent=nome+' · '+origem.resultado.estado;integra.append(h,par(origem.resultado.texto||Object.values(campos(origem.resultado)).join('\n\n')));
+   }
+   conteudo.append(integra);pronto=true;
+  }catch(e){conteudo.replaceChildren(par(e.message))}finally{carregando=false}
+ };
+ return sec;
+}
+async function acompanharPedido(id){clearTimeout(intervalo);acompanhando=id;const r=await demandas(null,id);if(id!==acompanhando)return;const div=el("entrega"),saida=r.resultado;const abertas=div.dataset.pedido===id?[...div.querySelectorAll("details[data-etapa][open]")].map(d=>d.dataset.etapa):[];div.dataset.pedido=id;div.hidden=false;div.replaceChildren();const titulo=document.createElement("h3");titulo.textContent=saida?.titulo||r.nome+" · "+r.tipo;div.append(titulo,par(saida?.estado||"Em preparação"),par("Pedido de "+r.ator+" · "+r.pedido));if(r.respondeA||r.revisa)div.append(ancora("?demanda="+(r.respondeA||r.revisa)+"#novo","Ver pedido original"));if(saida?.calendario)div.append(verCalendario(saida.calendario,r));if(r.revisa&&r.versaoBase&&saida?.versao&&['mensal','copy','roteiro'].includes(r.tipo))div.append(compararComPedidoAnterior(r));if(r.tipo!=='arte'||r.etapas.length)div.append(trilhaPedido(r));for(const k of abertas){const d=div.querySelector('details[data-etapa="'+k+'"]');if(d)d.open=true}if(saida){if(saida.estado==='Interrompido'&&r.ator===ator){const b=document.createElement('button');b.textContent='Retomar este pedido';b.onclick=async()=>{b.disabled=true;try{await demandas({id,retomarInterrupcao:saida.fim});await acompanharPedido(id)}catch(e){b.disabled=false;div.append(par(e.message))}};div.append(b)}if(r.podeRetomar){const b=document.createElement("button");b.textContent="Retomar a devolução à Redação";b.onclick=async()=>{b.disabled=true;try{await demandas({id,retomarGerencia:true});await acompanharPedido(id)}catch(e){b.disabled=false;div.append(par(e.message))}};div.append(b)}if(!saida.calendario)div.append(textoDaEntrega(saida));mostrarDirecaoDeArte(div,saida.direcaoDeArte);mostrarConferenciaDasEtapas(div,saida.etapasConferidas);if(r.tipo==='arte')mostrarArte(div,r);else if(r.tipo==='historico')mostrarEdicao(div,r);else responderPendencia(div,r);if(saida.pendencias)div.append(par("Conferir: "+(Array.isArray(saida.pendencias)?saida.pendencias.join(" · "):saida.pendencias)));if(saida.fontes?.length){const det=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Fontes utilizadas";det.append(sum);for(const f of saida.fontes){const rotulo=typeof f==="string"?f:f.titulo||f.id||JSON.stringify(f);det.append(par(rotulo));const origem=saida.detalhesDasFontes?.find(d=>d.rotulo===rotulo);if(origem){const linhas=[["Tarefa",origem.tarefa],["Projeto",origem.projeto],["Situação da tarefa no acervo",origem.situacaoDaTarefa],["Revisão dos formulários no acervo",origem.revisoesDoFormulario],["Cadastro da tarefa",origem.cadastradoPor],["Autoria",origem.autoria],["Arquivo",origem.arquivo],["Revisão no Dropbox",origem.revisao],["Leitura do arquivo",origem.metodoDeLeitura],["Estado da coleta",origem.coleta]].filter(([,valor])=>valor);if(linhas.length)det.append(par(linhas.map(([nome,valor])=>nome+" · "+valor).join("\n")))}}div.append(det)}mostrarDadosConferidos(div,r);mostrarConferenciaHumana(div,r);await ultimos()}else{agendarAtualizacaoDoPedido(id,2500)}}
+function mostrarArte(div,r){
+ const url=p=>'/trabalho/pedidos?id='+encodeURIComponent(r.id)+'&arquivo='+p;
+ const proximo=r.resultado.proximoArquivo;
+ if(proximo!=='original'){
+  const imagens=document.createElement('div');imagens.className='linha';
+  const arquivos=[['original','Arte original']];
+  if(!proximo)arquivos.push(['previa','Prévia do ajuste']);
+  if(['direcao','recorte-lateral'].includes(proximo)&&r.resultado.indicacaoDisponivel!==false)arquivos.push(['indicacao','Indicação para a direção de arte']);
+  if(r.resultado.fotoIntegra)arquivos.push(['integra','Fotografia sem corte']);
+  for(const [papel,titulo] of arquivos){
+   const figura=document.createElement('figure'),foto=document.createElement('img'),legenda=document.createElement('figcaption');
+   figura.style.cssText='flex:1 1 260px;margin:0';foto.style.width='100%';foto.alt=titulo;foto.src=url(papel);
+   const ampliar=document.createElement('a');ampliar.href=foto.src;ampliar.target='_blank';ampliar.rel='noopener';ampliar.setAttribute('aria-label',titulo+' em tamanho original');ampliar.append(foto);
+   legenda.textContent=titulo;figura.append(ampliar,legenda);imagens.append(figura);
+  }
+  div.append(imagens);
+ }
+ if(r.resultado.esclarecimento){
+  const resposta=r.resultado.esclarecimento;
+  div.append(par('Esclarecimento registrado por '+resposta.autor),par(resposta.texto));
+ }
+ if(!proximo){
+  div.append(par(r.resultado.medidas.pixelsAlteradosFora+' pixels alterados fora da área substituída.'));
+  if(r.resultado.medidas.carrossel){
+   const c=r.resultado.medidas.carrossel,download=document.createElement('a');
+   download.href=url('carrossel');download.textContent='Baixar carrossel revisado em PDF';
+   div.append(par('Lâmina '+c.pagina+' ajustada · '+c.total+' páginas conferidas.'),download);
+  }
+  const parecer=r.resultado.conferencia;
+  if(parecer)div.append(par('Conferência interna de '+parecer.autor+' em '+new Date(parecer.em).toLocaleString('pt-BR')+(parecer.comentario?' · '+parecer.comentario:'.')));
+  if(r.ator!==ator)return;
+  if(!parecer){
+   const form=document.createElement('form'),label=document.createElement('label'),txt=document.createElement('textarea'),btn=document.createElement('button'),erro=par('');
+   label.textContent='Observação da conferência (opcional)';txt.maxLength=2000;label.append(txt);btn.textContent='Confirmar a prévia no piloto';form.append(label,btn,erro);div.append(form);
+   form.onsubmit=async e=>{e.preventDefault();btn.disabled=true;try{await demandas({id:r.id,confirmarArte:true,versao:r.resultado.versao,comentario:txt.value});await acompanharPedido(r.id)}catch(ex){erro.textContent=ex.message;btn.disabled=false}};
+  }
+  responderPendencia(div,r);
+  return;
+ }
+ if(r.resultado.leituraDeLuz){
+  const leitura=r.resultado.leituraDeLuz;
+  if(leitura.localizacao){
+   const a=leitura.localizacao;
+   div.append(par('A análise encontrou uma faixa '+a.orientacao+' mais clara. A foto original aguarda o retoque.'));
+  }else if(leitura.pendencia)div.append(par(leitura.pendencia));
+ }
+ if(r.ator!==ator)return;
+ if(r.resultado.leituraDeLuz?.opcoes?.length&&!r.resultado.leituraDeLuz.localizacao){
+  const img=div.querySelector('img[alt="Arte original"]'),aviso=par(''),opcoes=document.createElement('div');
+  div.append(par('Escolha a região da foto que deve receber o retoque.'),opcoes,aviso);
+  for(const [i,regiao] of r.resultado.leituraDeLuz.opcoes.entries()){
+   const b=document.createElement('button'),canvas=document.createElement('canvas');
+   canvas.width=160;canvas.height=96;canvas.style.display='block';
+   b.append(canvas,document.createTextNode('Retocar região '+(i+1)));opcoes.append(b);
+   const [x,y,direita,base]=regiao.superficie;
+   const desenhar=()=>{
+    const ctx=canvas.getContext('2d'),escala=Math.min(160/img.naturalWidth,96/img.naturalHeight);
+    ctx.drawImage(img,0,0,img.naturalWidth*escala,img.naturalHeight*escala);
+    ctx.strokeStyle='#ffbc00';ctx.lineWidth=2;
+    ctx.strokeRect(x*escala,y*escala,(direita-x)*escala,(base-y)*escala);
+   };
+   b.disabled=true;img.decode().then(()=>{desenhar();b.disabled=false}).catch(()=>{aviso.textContent='Reabra o pedido para conferir a foto.'});
+   b.onclick=async()=>{
+    const botoes=[...opcoes.querySelectorAll('button')];botoes.forEach(el=>el.disabled=true);
+    try{
+     const resp=await fetch(url('original')+'&esclarecerRetoque=1&regiao='+i,{method:'POST'});
+     if(!resp.ok)throw Error((await resp.json()).erro||'Confira a região selecionada.');
+     await acompanharPedido(r.id);
+    }catch(erro){aviso.textContent=erro.message;botoes.forEach(el=>el.disabled=false)}
+   };
+  }
+ }
+ if(r.resultado.perguntaSobreRetoque){
+  const form=document.createElement('form'),label=document.createElement('label'),txt=document.createElement('textarea'),btn=document.createElement('button'),aviso=par('');
+  label.textContent=r.resultado.perguntaSobreRetoque;txt.required=true;txt.maxLength=2000;label.append(txt);
+  btn.textContent='Enviar esclarecimento';form.append(label,btn,aviso);div.append(form);
+  form.onsubmit=async ev=>{
+   ev.preventDefault();btn.disabled=true;
+   try{
+    const resp=await fetch(url('original')+'&esclarecerRetoque=1',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:txt.value});
+    if(!resp.ok)throw Error((await resp.json()).erro);
+    await acompanharPedido(r.id);
+   }catch(erro){aviso.textContent=erro.message;btn.disabled=false}
+  };
+ }
+ if(proximo==='direcao')return;
+ if(proximo==='recorte-lateral'){
+  const botao=document.createElement('button'),aviso=par('');
+  botao.textContent='Preparar opção sem o elemento cortado';div.append(botao,aviso);
+  botao.onclick=async()=>{
+   botao.disabled=true;
+   try{
+    const resp=await fetch(url('original')+'&recorteLateral=remover',{method:'POST'});
+    if(!resp.ok)throw Error((await resp.json()).erro);
+    await acompanharPedido(r.id);
+   }catch(e){aviso.textContent=e.message;botao.disabled=false}
+  };
+ }
+ if(proximo==='lista'){
+  const aviso=par(''),botoes=[];
+  for(const [indice,nome] of ['Lista da esquerda','Lista da direita'].entries()){
+   const b=document.createElement('button');b.textContent=nome;botoes.push(b);div.append(b);
+   b.onclick=async()=>{
+    botoes.forEach(botao=>botao.disabled=true);
+    try{
+     const res=await fetch(url('original')+'&lista='+indice,{method:'POST'}),dados=await res.json();
+     if(!res.ok)throw Error(dados.erro);
+     await acompanharPedido(r.id);
+    }catch(err){aviso.textContent=err.message;botoes.forEach(botao=>botao.disabled=false)}
+   };
+  }
+  div.append(aviso);return;
+ }
+ if(proximo==='enquadramento'){
+  const foto=div.querySelector('figure img'),aviso=par('');
+  const enviar=async parametro=>{
+   try{const res=await fetch(url('nova')+'&enquadrar='+parametro,{method:'POST'});const dados=await res.json();if(!res.ok)throw Error(dados.erro||'Confira o enquadramento.');await acompanharPedido(r.id)}
+   catch(err){aviso.textContent=err.message}
+  };
+  const b=document.createElement('button');div.append(b,aviso);
+  if(r.resultado.pendencia==='proporcao'){
+   b.textContent='Manter a foto inteira com margens';b.onclick=()=>enviar('inteira');
+   const recortar=document.createElement('button');recortar.textContent='Preencher o quadro com recorte central';
+   recortar.onclick=()=>enviar('recortar');div.insertBefore(recortar,aviso);return;
+  }
+  const cantos=[];aviso.textContent='Clique em dois cantos opostos na arte original para delimitar a fotografia.';
+  foto.style.cursor='crosshair';
+  foto.onclick=e=>{
+   const rect=foto.getBoundingClientRect();
+   if(cantos.length===2)cantos.length=0;
+   cantos.push([Math.round((e.clientX-rect.left)*foto.naturalWidth/rect.width),Math.round((e.clientY-rect.top)*foto.naturalHeight/rect.height)]);
+   aviso.textContent=cantos.length===1?'Agora clique no canto oposto.':'Área selecionada. Confira os dois cantos ou clique na imagem para recomeçar.';
+   b.disabled=cantos.length!==2;
+   if(cantos.length===2)b.textContent='Usar área de '+cantos[0].join(', ')+' até '+cantos[1].join(', ');
+  };
+  b.textContent='Usar área indicada';b.disabled=true;b.onclick=()=>enviar('area&area='+[Math.min(cantos[0][0],cantos[1][0]),Math.min(cantos[0][1],cantos[1][1]),Math.max(cantos[0][0],cantos[1][0]),Math.max(cantos[0][1],cantos[1][1])].join(','));
+  const inteira=document.createElement('button');inteira.textContent='Usar a arte inteira';inteira.onclick=()=>enviar('area&area=0,0,'+foto.naturalWidth+','+foto.naturalHeight);div.append(inteira);
+  return;
+ }
+ const form=document.createElement('form'),label=document.createElement('label'),input=document.createElement('input'),botao=document.createElement('button'),aviso=par('');
+ label.textContent=proximo==='recorte-lateral'?'Fotografia sem corte':proximo==='original'?'Arte original':proximo==='indicacao'?'Captura com a indicação':'Fotografia nova';input.type='file';input.accept=r.resultado.aceitaCarrossel?'image/png,image/jpeg,application/pdf':'image/png,image/jpeg';input.required=true;label.append(input);
+ botao.textContent=proximo==='recorte-lateral'?'Enviar fotografia sem corte':proximo==='original'?'Enviar arte original':proximo==='indicacao'?'Enviar indicação':'Preparar prévia';form.append(label,botao,aviso);div.append(form);
+ form.onsubmit=async e=>{e.preventDefault();botao.disabled=true;aviso.textContent='Lendo o arquivo…';
+  try{const res=await fetch(url(proximo==='recorte-lateral'?'integra':proximo),{method:'POST',body:input.files[0]});const dados=await res.json();if(!res.ok)throw Error(dados.erro||'O arquivo precisa ser conferido.');await acompanharPedido(r.id)}
+  catch(err){aviso.textContent=err.message;botao.disabled=false}};
+}
+function verCalendario(plano,pedido){
+ const complementos=pedido?.resultado?.complementosDoCalendario;
+ if(complementos?.length)plano={...plano,fichas:plano.fichas.map(f=>{
+  const c=complementos.find(item=>item.numero===f.numero&&item.titulo===f.titulo);
+  if(!c)return f;
+  const detalhes=c.material&&!f.detalhes.some(d=>d.rotulo===c.material.rotulo)?[...f.detalhes,c.material]:f.detalhes;
+  return {...f,detalhes,provas:[...(f.provas||[]),...(c.provas||[])],pendenciasDocumentais:f.pendenciasDocumentais?.length?f.pendenciasDocumentais:c.pendenciasDocumentais};
+ })};
+ const sec=document.createElement('section');const titulo=document.createElement('h3');titulo.textContent='Calendário do mês';sec.append(titulo);
+ const tabela=document.createElement('table'),cab=tabela.createTHead().insertRow(),corpo=tabela.createTBody();
+ const atalhos=new Map();
+ for(const label of ['Data','Pauta','Canal e formato']){const th=document.createElement('th');th.scope='col';th.textContent=label;cab.append(th)}
+ for(const f of plano.fichas){
+  const tr=corpo.insertRow(),celula=tr.insertCell(),data=document.createElement('span');
+  data.dataset.data='';data.textContent=[f.data,f.horario].filter(Boolean).join(' · ');celula.append(data);
+  const origem=f.detalhes?.find(d=>d.rotulo==='Veiculação no cronograma')?.texto;
+  if(origem){
+   const [prevista,...descricao]=origem.split(' · ');
+   const calculada=descricao[0]?.startsWith('data calculada');
+   const status=prevista!==f.data?'Diverge do cronograma':calculada?'Calculada · conferir':descricao[0]==='data de veiculação no cronograma'?'Registrada no cronograma':'';
+   if(status){const aviso=document.createElement('small');aviso.style.display='block';aviso.textContent=status;celula.append(aviso)}
+  }
+  const ficha=document.createElement('button');ficha.type='button';ficha.className='atalho-pauta';ficha.textContent=f.numero+' · '+f.titulo;
+  const celulaPauta=tr.insertCell();celulaPauta.append(ficha);atalhos.set(f.numero,ficha);
+  if(f.pendenciasDocumentais?.length){
+   const n=f.pendenciasDocumentais.length,aviso=document.createElement('small');
+   aviso.style.display='block';aviso.textContent=n===1?'1 trecho a conferir':n+' trechos a conferir';celulaPauta.append(aviso);
+  }
+  tr.insertCell().textContent=[f.canal,f.formato].filter(Boolean).join(' · ');
+ }
+ sec.append(tabela);
+ if(plano.descricoesIdenticas?.length){
+  const painel=document.createElement('details'),sumario=document.createElement('summary');
+  sumario.textContent='Conferir tarefas com a mesma descrição';painel.append(sumario);
+  painel.append(par('Antes de pedir uma nova tarefa, confira as peças do mesmo formato. Um texto também pode ter sido adaptado para outro canal.'));
+  for(const grupo of plano.descricoesIdenticas){
+   const lista=document.createElement('ul');
+   for(const item of grupo){
+    const linha=document.createElement('li'),link=document.createElement('a');
+    link.href='https://app.ekyte.com/#/forms/task/'+encodeURIComponent(item.tarefa)+'/edit/'+encodeURIComponent(item.formulario);
+    link.target='_blank';link.rel='noopener noreferrer';link.textContent='Tarefa '+item.tarefa+' · formulário '+item.formulario;
+    linha.append(link,document.createTextNode(' · '+[item.formato,item.nome].filter(Boolean).join(' · ')));lista.append(linha);
+   }
+   painel.append(lista);
+  }
+  sec.append(painel);
+ }
+ for(const [nome,valor] of [['Estratégia',plano.estrategia],['Período a conferir',plano.conferenciaDaEstrategia?.motivo],['Leitura do Reportei',plano.leituraReportei]])if(valor){const h=document.createElement('h4');h.textContent=nome;sec.append(h,par(valor))}
+ if(/^Reportei · \d{4}-\d{2}-\d{2} a \d{4}-\d{2}-\d{2}$/u.test(plano.leituraReportei||''))sec.append(par('Esta versão registra apenas o período do relatório. O vínculo com pautas específicas não aparece nesta leitura.'));
+ for(const f of plano.fichas){
+  const det=document.createElement('details'),sum=document.createElement('summary');sum.textContent='Pauta '+f.numero+' · '+f.titulo;det.append(sum);
+  atalhos.get(f.numero).onclick=()=>{det.open=true;sum.focus();sum.scrollIntoView({block:'center'})};
+  const dl=document.createElement('dl');for(const campo of f.detalhes){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=campo.rotulo;dd.textContent=campo.texto;dd.style.whiteSpace='pre-wrap';dl.append(dt,dd)}
+  det.append(dl);
+  if(f.conferenciaDeUso?.pareceres?.length){
+   const fontes=document.createElement('details'),abrir=document.createElement('summary');
+   abrir.textContent='Conferência das referências na primeira redação';fontes.append(abrir);
+   for(const item of f.conferenciaDeUso.pareceres){
+    const label=document.createElement('strong');label.textContent=item.referencia+' · '+(item.aplicada?'Aplicação identificada pela IA':'Uso sem comprovação');fontes.append(label);
+    if(item.arquivo)fontes.append(par([item.arquivo,item.tarefa&&'Tarefa '+item.tarefa,item.revisao&&'Revisão '+item.revisao].filter(Boolean).join(' · ')));
+    if(item.trecho)fontes.append(par('Trecho da fonte · '+item.trecho));
+    if(item.passagem)fontes.append(par('Trecho da ficha · '+item.passagem));
+    if(item.motivo)fontes.append(par(item.motivo));
+   }
+   if(f.conferenciaDeUso.antes)fontes.append(par('Orientação anterior · '+f.conferenciaDeUso.antes));
+   det.append(fontes);
+  }
+  if(f.pendenciasDocumentais?.length){
+   const trecho=document.createElement('details'),abrir=document.createElement('summary');
+   abrir.textContent='Trechos que precisam de evidência ('+f.pendenciasDocumentais.length+')';trecho.append(abrir);
+   for(const item of f.pendenciasDocumentais){
+    const label=document.createElement('strong');label.textContent=item.campo;trecho.append(label,par(item.passagem),par(item.motivo));
+    if(item.fonteAnterior){
+     const fonte=item.fonteAnterior;
+     trecho.append(par(['Transcrição da versão anterior',fonte.caminho||fonte.id,fonte.revisao?'revisão '+fonte.revisao:'revisão a confirmar'].join(' · ')));
+     if(fonte.trecho)trecho.append(par('Trecho usado anteriormente · '+fonte.trecho));
+    }
+   }
+   det.append(trecho);
+   if(pedido?.ator===ator&&pedido.resultado?.versao&&pedido.resultado.estado!=='Aguardando informação'&&f.detalhes.some(c=>c.rotulo==='Material a confirmar')){
+    const pendentes=f.pendenciasDocumentais.map(x=>x.campo);
+    const campos=new Intl.ListFormat('pt-BR').format([pendentes.includes('Copy')?'a copy':'',pendentes.includes('Roteiro')?'o roteiro':'',pendentes.includes('Direção de imagem')?'a direção de imagem':''].filter(Boolean));
+    if(campos)responderPendencia(det,pedido,{numero:f.numero,campos});
+   }
+  }
+  if(f.refacaoDocumental){
+   const revisao=f.refacaoDocumental;
+   if(revisao.alteracoes.length){
+    const bloco=document.createElement('details'),abrir=document.createElement('summary');
+    abrir.textContent=revisao.aplicada?'Comparar a refação aplicada':'Comparar a tentativa recusada';bloco.append(abrir);
+    if(revisao.motivo)bloco.append(par(revisao.motivo));
+    for(const item of revisao.alteracoes){
+     const dl=document.createElement('dl'),versoes=destacarMudanca(item.antes,item.depois,[]);
+     for(const [i,rotulo] of ['Antes','Proposta da Redação'].entries()){
+      const dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=item.campo+' · '+rotulo;dd.style.whiteSpace='pre-wrap';dd.append(versoes[i]);dl.append(dt,dd);
+     }
+     bloco.append(dl);
+     for(const a of item.apontamentos||[]){
+      const titulo=document.createElement('strong'),trecho=document.createElement('blockquote');
+      titulo.textContent=a.estado==='pendente'?'Evidência pendente na proposta':'Ajuste de redação na proposta';
+      trecho.textContent=a.passagem;bloco.append(titulo,trecho,par(a.motivo));
+     }
+    }
+    det.append(bloco);
+   }else if(!revisao.aplicada)det.append(par('A refação terminou sem uma substituição utilizável. A ficha conserva o texto anterior.'));
+  }
+  if(f.parecerGerencial&&f.parecerGerencial.versao===pedido?.resultado?.versao){
+   const g=f.parecerGerencial,bloco=document.createElement('details'),abrir=document.createElement('summary');
+   abrir.textContent='Parecer da gerência · '+g.estado;bloco.append(abrir,par(g.gerente));
+   const titulo=document.createElement('strong');titulo.textContent=[g.celula,g.criterio].filter(Boolean).join(' · ');
+   bloco.append(titulo,par(g.conferir));
+   if(g.trecho){const citado=document.createElement('blockquote');citado.textContent=g.trecho;bloco.append(citado)}
+   bloco.append(par(g.parecer));det.append(bloco);
+  }
+  if(f.provas?.length){
+   const fontes=document.createElement('details'),abrir=document.createElement('summary');abrir.textContent='Conferir as fontes desta pauta';fontes.append(abrir);
+   for(const prova of f.provas){const label=document.createElement('strong');label.textContent=[prova.fonte,prova.documento].filter(Boolean).join(' · ');fontes.append(label,par(prova.afirmacao),par('Trecho da fonte: '+prova.trecho));if(prova.minutagens?.length)fontes.append(par('Na legenda: '+prova.minutagens.join(', ')));if(prova.revisao)fontes.append(par('Revisão registrada: '+prova.revisao))}
+   det.append(fontes);
+  }
+  sec.append(det);
+ }
+ return sec;
+}
+el("demanda").onsubmit=async e=>{e.preventDefault();el("enviar").disabled=true;const value={cliente:el("cliente").value,tipo:el("tipo").value,mes:el("mes").value,pedido:el("brief").value.trim()};try{const sig=JSON.stringify(value);if(reenvio?.sig!==sig)reenvio={sig,id:uid()};const r=await demandas({...value,id:reenvio.id});const u=new URL(location.href);u.searchParams.set("demanda",r.id);u.hash="novo";history.replaceState(null,"",u);await acompanharPedido(r.id);await ultimos();reenvio=null}catch(err){el("entrega").hidden=false;el("entrega").textContent=err.message}finally{el("enviar").disabled=false}};
+ultimos().catch(e=>el("ultimos").textContent=e.message);const demandaInicial=new URLSearchParams(location.search).get("demanda");if(demandaInicial)acompanharPedido(demandaInicial).then(()=>{if(!location.hash&&el("entrega").dataset.pedido===demandaInicial&&document.activeElement===document.body)el("entrega").scrollIntoView({block:"start"})}).catch(e=>{el("entrega").hidden=false;el("entrega").textContent=e.message});</script></html>
+
+
+

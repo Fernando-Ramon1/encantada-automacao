@@ -1,0 +1,17 @@
+{
+  "name": "encantada-revisao-privada",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node ferramentas/local.mjs",
+    "test": "node ferramentas/verificar.mjs && node --test ensaios/revisao/testar-retomada.cjs ensaios/revisao/testar-fontes-pergunta.cjs ensaios/revisao/testar-parecer-fundamentado.cjs"
+  },
+  "dependencies": {
+    "node-llama-cpp": "3.22.4",
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "2.1.2"
+  }
+}

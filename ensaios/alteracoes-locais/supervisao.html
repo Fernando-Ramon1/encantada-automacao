@@ -1,0 +1,83 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supervisão privada · Encantada</title>
+<style>*{box-sizing:border-box}body{max-width:1000px;margin:2rem auto;padding:0 16px;color:#173d35;background:#f5f4ef;font:16px/1.5 system-ui}section,details{background:white;border:1px solid #d3dfd8;border-radius:8px;padding:16px;margin:14px 0}h1,h2,h3{line-height:1.2}textarea,select,input,button{font:inherit;padding:8px;border:1px solid #829a90;border-radius:4px;max-width:100%}textarea,select,input{display:block;width:100%}button{background:#195749;color:white;cursor:pointer;margin:8px 5px 0 0}label{display:block;margin-top:10px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#435f56}</style><main><a href="/processo">Acompanhar o processo</a><a href="/equipe">Voltar às demandas</a><h1>Supervisão privada</h1>
+<section><h2>Avisos do Nando</h2><div id="avisos"></div><details><summary>Avisos encerrados</summary><div id="encerrados"></div></details></section>
+<section><h2>Uso do modelo nos pedidos da equipe</h2><label><input id="incluir-ensaios" type="checkbox" style="width:auto;display:inline"> Incluir pedidos de ensaio</label><button id="consultar-uso">Consultar medições</button><div id="uso-pedidos" role="status"></div></section>
+<section><h2>Consultar o Nando</h2><label>Pergunta sobre consumo, responsáveis ou problemas ativos<input id="pergunta"></label><button id="perguntar">Consultar</button><div id="resposta"></div></section><section><h2>Consumo por demanda</h2><div id="uso"></div></section>
+<section><h2>Memória e acompanhamento</h2><label>Demanda<select id="demanda"></select></label><label>Versão da copy<select id="versao"></select></label><p id="original"></p>
+<details><summary>Registrar parecer sobre a versão</summary><label>Área<select id="area"><option>Marketing</option><option>Audiovisual</option><option>Criação</option><option>Performance</option><option>Processos</option></select></label><label>Quem pode aplicar<select id="cargo"><option value="ambos">Gerente e funcionários</option><option value="gerente">Gerente</option><option value="funcionário">Funcionários</option></select></label><label>Alcance<select id="alcance"><option value="demanda">Somente esta demanda</option><option value="cliente">Este cliente</option></select></label><label>Parecer literal<textarea id="parecer"></textarea></label><button id="propor">Pedir hipótese à IA</button></details>
+<details><summary>Acompanhar uma entrega</summary><div id="pendencias"></div><label>Fonte ou recibo<input id="fonte"></label><label>Período observado<input id="periodo"></label><label>Resultado observado<textarea id="resultado"></textarea></label><button id="registrar">Registrar acompanhamento</button></details>
+<label><input style="width:auto;display:inline" type="checkbox" id="teste"> Identificar meus registros como ensaio</label><div role="status" id="status"></div><div id="itens"></div></section></main>
+<script type="module">
+const el=id=>document.getElementById(id);
+const put=(p,t,s)=>{const n=document.createElement(t);n.textContent=s;p.append(n);return n};
+let ficha,painel;
+let pedidosMedidos=[];
+const duracao=ms=>ms<1000?ms+' ms':ms<60000?(ms/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s':(ms/60000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' min';
+const tempoDoAgente=a=>a.comTempos?' Tempo medido em '+a.comTempos+' de '+a.chamadas+' chamadas ('+duracao(a.filaMs)+' em fila e '+duracao(a.execucaoMs)+' em execução).':'';
+const distribuicaoDosTokens=a=>Number.isFinite(a?.tokensEntrada)&&Number.isFinite(a?.tokensSaida)?' ('+a.tokensEntrada.toLocaleString('pt-BR')+' de entrada e '+a.tokensSaida.toLocaleString('pt-BR')+' de saída)':'';
+function exibirUso(){
+ const div=el('uso-pedidos');div.replaceChildren();
+ const linhas=pedidosMedidos.filter(p=>el('incluir-ensaios').checked||p.ator!=='Operador · perfil de ensaio');
+ if(!linhas.length){put(div,'p','Nenhum pedido para esta seleção.');return}
+ for(const p of linhas){
+  const d=put(div,'details',''),u=p.uso;
+  put(d,'summary',p.nome+' · '+p.tipo+' · '+p.ator);
+  put(d,'p',p.estado+' · '+new Date(p.em).toLocaleString('pt-BR'));
+  if(p.leiturasReutilizadas){
+   const {consultas,recibosDistintos}=p.leiturasReutilizadas;
+   put(d,'p','A revisão aproveitou '+recibosDistintos+(recibosDistintos===1?' leitura anterior':' leituras anteriores')+' deste pedido em '+consultas+(consultas===1?' consulta.':' consultas.'));
+  }
+  if(Number.isFinite(p.tempoAteResultadoMs))put(d,'p','Do pedido ao resultado: '+duracao(p.tempoAteResultadoMs)+'.');
+  if(p.ultimaAtividade){
+   const a=p.ultimaAtividade,n=a.chamadasAntes;
+   const fila=n>0?' · '+n+(n===1?' chamada à frente':' chamadas à frente'):'';
+   put(d,'p','Último registro do executor · '+new Date(a.em).toLocaleString('pt-BR')+' · '+[a.papel,a.fase].filter(Boolean).join(' · ')+fila);
+  }
+  const distribuicao=distribuicaoDosTokens(u);
+  put(d,'p',u?.comMedicao?u.tokens.toLocaleString('pt-BR')+' tokens medidos'+distribuicao+' em '+u.comMedicao+' de '+u.chamadas+' chamadas do executor editorial.':'Sem medição de tokens do executor editorial para este pedido.');
+  if(u?.chamadas){
+   const papeis=u.porPapel||[];
+   for(const a of papeis)put(d,'p',a.nome+' · '+(a.medidas?a.tokens.toLocaleString('pt-BR')+' tokens medidos'+distribuicaoDosTokens(a):'medição pendente')+' em '+a.medidas+' de '+a.chamadas+' chamadas do executor editorial.'+tempoDoAgente(a));
+   const restantes=u.chamadas-papeis.reduce((s,p)=>s+p.chamadas,0);
+   if(restantes){
+    const medidas=u.comMedicao-papeis.reduce((s,p)=>s+p.medidas,0);
+    const tokens=u.tokens-papeis.reduce((s,p)=>s+p.tokens,0);
+    const quantidade=restantes===1?'uma chamada':restantes+' chamadas';
+    const consumo=medidas===restantes?tokens.toLocaleString('pt-BR')+' tokens medidos.':medidas?tokens.toLocaleString('pt-BR')+' tokens medidos em '+medidas+' de '+restantes+' chamadas.':'Medição de tokens pendente.';
+    put(d,'p','Responsável sem registro em '+quantidade+'. '+consumo);
+   }
+  }
+  for(const a of p.agentes){
+   put(d,'p',a.papel+' · '+(a.medidas?a.tokens.toLocaleString('pt-BR')+' tokens medidos'+distribuicaoDosTokens(a):'medição indisponível')+' · '+a.medidas+' de '+a.chamadas+' chamadas.'+tempoDoAgente(a));
+  }
+  if(u?.comTempos)put(d,'p','Nas '+u.comTempos+' chamadas com duração registrada, o executor somou '+duracao(u.execucaoMs)+' de execução e '+duracao(u.filaMs)+' de fila.');
+  if(u?.etapas){
+   const segundos=ms=>(ms/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s';
+   const e=u.etapas;
+   put(d,'p','Em '+e.chamadas+' chamadas com medição por etapa, o preparo do modelo levou '+segundos(e.carregarMs)+', a leitura até a primeira palavra levou '+segundos(e.atePrimeiroTokenMs)+' e o restante da geração levou '+segundos(e.gerarRestanteMs)+'.');
+  }
+  put(d,'a','Abrir o pedido').href='/trabalho?demanda='+encodeURIComponent(p.id);
+ }
+}
+el('consultar-uso').onclick=async()=>{const b=el('consultar-uso');b.disabled=true;try{const r=await fetch('/nando/pedidos');if(!r.ok)throw Error();pedidosMedidos=await r.json();exibirUso()}catch{el('uso-pedidos').textContent='Não foi possível consultar as medições.'}finally{b.disabled=false}};
+el('incluir-ensaios').onchange=()=>{if(pedidosMedidos.length)exibirUso()};
+async function api(url,body){const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const v=await r.json();if(!r.ok)throw Error(v.erro||'Consulta indisponível');return v}
+async function atualizar(){painel=await api('/nando/dados');for(const k of ['avisos','encerrados','uso'])el(k).replaceChildren();
+ for(const a of painel.avisos){const p=el(a.ativo?'avisos':'encerrados');put(p,'p',a.tipo+' · '+a.nota+' · '+a.dono);const link=put(p,'a','Abrir histórico · evento '+a.evento);link.href='/equipe?demanda='+encodeURIComponent(a.demanda);const b=put(p,'button','Consultar demanda '+a.demanda.slice(0,6));b.onclick=async()=>{el('demanda').value=a.demanda;await carregar();el('demanda').scrollIntoView()}}
+ if(!painel.avisos.some(a=>a.ativo))put(el('avisos'),'p','Nenhum aviso ativo.');
+ for(const u of painel.uso){const det=put(el('uso'),'details','');put(det,'summary',u.cliente+' · '+u.id.slice(0,8)+' · '+(u.tokens??'indisponível')+' tokens · '+u.medidas+'/'+u.chamadas+' chamadas medidas');put(det,'p',u.estado+' · '+u.dono+' · aceite: '+(u.aceite||'pendente'));for(const c of painel.chamadas.filter(x=>x.demanda===u.id))put(det,'p',[c.area,c.papel,'rodada '+c.rodada,'V de entrada '+(c.versao??'indisponível'),'entrada '+(c.entrada??'indisponível'),'saída '+(c.saida??'indisponível'),Math.round(c.ms/1000)+' s no total',Number.isFinite(c.filaMs)?Math.round(c.filaMs/1000)+' s aguardando a vez':'tempo de fila sem medição'].join(' · '));put(det,'small','Renderização em ms: '+(u.renderMs.map(t=>t??'indisponível').join(', ')||'sem vídeo'))}}
+async function acao(x){const id=el('demanda').value;el('status').textContent='Processando…';try{await api('/memoria/'+id,{...x,teste:el('teste').checked});if(id===el('demanda').value)await carregar();el('status').textContent='Registrado.'}catch(e){el('status').textContent=e.message}}
+function mostrar(){const v=ficha.versoes.find(v=>v.n===Number(el('versao').value));el('original').textContent=v?.texto||'Sem copy disponível.';el('pendencias').textContent=ficha.acompanhamento.filter(a=>a.versao===v?.n).map(a=>a.estado).join('\n')||'Sem vídeo para acompanhar nesta versão.'}
+async function carregar(){const id=el('demanda').value;if(!id)return;const f=await api('/memoria/'+id);if(el('demanda').value!==id)return;ficha=f;
+ el('versao').replaceChildren(...[...f.versoes].reverse().map(v=>new Option('V'+v.n,v.n)));mostrar();el('itens').replaceChildren();
+ for(const r of f.itens){const det=put(el('itens'),'details','');det.dataset.registro=r.id;put(det,'summary',r.tipo+' · '+r.estado+' · '+r.autor);put(det,'small',r.em+' · '+r.id);
+ if(r.tipo==='aprendizado'){put(det,'p',r.area+' · '+r.alcance+' · '+r.papeis.join(' e '));put(det,'h3','Proposta e parecer');put(det,'p',r.fonte.proposta);if(r.fonte.antes)put(det,'p','Versão anterior\n'+r.fonte.antes);put(det,'p',r.parecer);put(det,'h3','Método proposto');put(det,'p',r.metodo||'Sem hipótese disponível');for(const e of r.eventos)put(det,'p',[e.em,e.autor,e.acao,e.motivo].filter(Boolean).join(' · '));
+ const op={hipótese:['confirmar','Confirmar método'],confirmado:['reverter','Retirar do uso'],revertido:['restaurar','Restaurar método']}[r.estado];
+ if(op){const lab=put(det,'label','Motivo da decisão');const inp=put(lab,'input','');const b=put(det,'button',op[1]);b.onclick=()=>acao({acao:op[0],id:r.id,revisao:r.eventos.length,motivo:inp.value})}}
+ else{put(det,'p',[r.leitura?.observacao,r.leitura?.lacuna,r.resultado||r.parecer,r.fonte,r.periodo,'V'+r.versao,r.hash].filter(Boolean).join('\n'));if(r.tipo==='resultado'){const b=put(det,'button','Pedir leitura ao gerente');b.onclick=()=>acao({acao:'avaliar',id:r.id})}}}}
+el('propor').onclick=()=>acao({acao:'propor',versao:Number(el('versao').value),parecer:el('parecer').value,area:el('area').value,alcance:el('alcance').value,papeis:el('cargo').value==='ambos'?['gerente','funcionário']:[el('cargo').value]});
+el('registrar').onclick=()=>{const v=ficha.acompanhamento.find(a=>a.versao===Number(el('versao').value));if(!v){el('status').textContent='Escolha uma versão com vídeo.';return}acao({acao:'resultado',versao:v.versao,hash:v.hash,resultado:el('resultado').value,fonte:el('fonte').value,periodo:el('periodo').value})};
+el('perguntar').onclick=async()=>{const p=el('resposta');p.textContent='Consultando…';el('perguntar').disabled=true;try{const r=await api('/nando/pergunta',{pergunta:el('pergunta').value});p.textContent=r.tema+' · '+r.em;for(const l of r.linhas)put(p,'p',l.id.slice(0,8)+' · '+l.texto);if(!r.linhas.length)put(p,'p','Nenhum registro correspondente no painel.')}catch(e){p.textContent=e.message}finally{el('perguntar').disabled=false}};
+const ds=await api('/equipe/api');el('demanda').replaceChildren(...ds.map(d=>new Option((d.modo||'Ensaio')+' · '+d.id.slice(0,8)+' · '+d.pedido.slice(0,75),d.id)));const deep=new URLSearchParams(location.search).get('demanda');if(ds.some(d=>d.id===deep))el('demanda').value=deep;
+el('demanda').onchange=carregar;el('versao').onchange=mostrar;await carregar();await atualizar();setInterval(()=>atualizar().catch(e=>el('status').textContent=e.message),30000)
+</script></html>

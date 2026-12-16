@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demandas da equipe</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#183b35;font:17px/1.5 system-ui}main{max-width:900px;margin:auto;padding:30px 18px}section,details{background:white;border:1px solid #d1ded7;border-radius:10px;padding:18px;margin:15px 0}label,select,textarea{display:block;width:100%}textarea,select,button{font:inherit;padding:9px;border:1px solid #79978e;border-radius:5px}button{background:#195749;color:white;margin-top:8px;cursor:pointer}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}summary{cursor:pointer}h2{font-size:1.25em}</style><main><a href="/processo">Acompanhar o processo</a><a href="/supervisao">Supervisão e avisos do Nando</a><h1>Copy para vídeo</h1><section><label>Cliente<select id="cliente"></select></label><p id="projeto"></p><p><a id="roteiro" href="/trabalho">Começar pelo roteiro</a></p><div id="montar"><label>Coordenação<select id="modo"><option value="A">A · Responsável muda por etapa</option><option value="B">B · Marketing acompanha até o fim</option></select></label><label>Pedido<textarea id="pedido"></textarea></label><button id="criar">Criar demanda</button></div></section><label>Demandas<select id="lista"></select></label><p id="msg" role="status"></p><article id="det"></article><section id="ajuste" hidden><label>O que precisa mudar?<textarea id="motivo"></textarea></label><button id="voltar">Pedir ajuste</button></section></main><script type="module">
+const $=id=>document.getElementById(id);let id='',d,last='';
+async function api(path,opt){const r=await fetch('/equipe/api'+path,opt);const v=await r.json();if(!r.ok)throw Error(v.erro);return v}
+const post=x=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)});
+function append(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+async function lista(){
+ const demandas=await api('');
+ const itens=demandas.map(x=>{
+  const cliente=opcoes.find(c=>c.id===x.cliente)?.nome||x.cliente;
+  const autor=x.solicitante||x.historico?.[0]?.autor;
+  return new Option([cliente,autor,x.pedido.slice(0,62),x.estado].filter(Boolean).join(' · '),x.id);
+ });
+ $('lista').replaceChildren(new Option('Escolha uma demanda',''),...itens);
+ $('lista').value=id;
+}
+async function show(){if(!id)return;const requested=id, data=await api('/'+id);if(id!==requested)return;d=data;const sig=id+'-'+d.historico.length;if(last===sig)return;last=sig;const p=$('det');p.replaceChildren();append(p,'h2',d.pedido);append(p,'p','Responsável: '+d.dono+' · '+d.estado);const brief=append(p,'details','');append(brief,'summary','Briefing original');append(brief,'p',d.briefing);for(const v of [...d.versoes].reverse()){const s=append(p,'section','');append(s,'h2','Copy · versão '+v.n);append(s,'pre',v.texto);append(s,'small','Aprovação do cliente: '+v.aprovacaoCliente)}for(const v of [...(d.videos||[])].reverse()){
+ const el=append(p,'section','');const vigente=v.rodada===d.pedidoAtual && v.versao===d.versoes.at(-1)?.n;
+ if(!document.getElementById('rodada-'+v.rodada))el.id='rodada-'+v.rodada;
+ append(el,'h2','Vídeo · V'+v.versao+(vigente?' · atual':' · desatualizado'));
+ const revisoes={'revisão do MP4':'Gerência de Audiovisual revisando este arquivo','revisão das legendas':'Marketing conferindo o texto das cenas'};
+ const situacaoDoArquivo=vigente&&revisoes[d.estado]||'Conferência humana pendente';
+ append(el,'small','Fluxo '+d.modo+' · '+v.segundos+' segundos · '+(v.aprovacao?'Conferência interna registrada ('+v.aprovacao.finalidade+')':situacaoDoArquivo));
+ const player=append(el,'video','');player.controls=true;player.playsInline=true;player.preload='metadata';player.style.cssText='display:block;max-height:480px;max-width:100%';player.src='/equipe/filme/'+id+'/'+v.hash+'.mp4';
+ if(v.leitura?.length||v.fontes?.length){
+  const prova=append(el,'details','');append(prova,'summary','Conferir texto e fotos do MP4');
+  for(const l of v.leitura||[])append(prova,'p',l.segundo+' s · '+(l.confere?'Texto conferido':'Leitura divergente')+' · '+(l.texto||'Sem texto legível'));
+  for(const [i,f] of (v.fontes||[]).entries())append(prova,'p',f+(v.hashesDasFotos?.[i]?' · SHA-256 '+v.hashesDasFotos[i]:''));
+ }
+ if(v.conferenciaAtual?.length){
+  const conferencia=append(el,'details','');append(conferencia,'summary','O que foi conferido neste pedido');
+  for(const r of v.conferenciaAtual){
+   const grupo=append(conferencia,'div','');append(grupo,'h3',r.requisito);
+   append(grupo,'p',r.situacao+' · '+r.motivo);
+   const parecer=v.requisitos?.find(x=>x.requisito===r.requisito);
+   if(parecer)append(grupo,'p','Leitura das legendas · '+parecer.situacao+(parecer.trecho?' · “'+parecer.trecho+'”':''));
+  }
+  for(const f of v.pendenciasDetectadas||[])append(conferencia,'p','Pendência'+(f.tela?' na tela '+f.tela:'')+' · '+f.motivo);
+ }
+ if('__CONFERE_VIDEO__'==='sim' && vigente && d.estado==='conferência interna'){
+ const label=append(el,'label','Finalidade da conferência'),sel=append(label,'select','');sel.add(new Option('Ensaio técnico','ensaio'));sel.add(new Option('Revisão editorial interna','editorial'));
+ const btn=append(el,'button','Confirmar esta versão');btn.disabled=true;player.onended=()=>btn.disabled=false;
+ btn.onclick=async()=>{try{await api('/'+id,post({acao:'aprovar',versao:v.versao,hash:v.hash,evento:d.historico.length,conferido:true,finalidade:sel.value}));await show()}catch(e){err(e)}};
+ }
+}
+const h=append(p,'section','');append(h,'h2','Histórico de passagens');for(const e of d.historico){const b=append(h,'details','');append(b,'summary',e.n+' · '+e.autor+' · '+e.acao+(Number.isInteger(e.versao)?' · V'+e.versao:''));append(b,'p',[e.em,'Responsável: '+e.dono,e.motivo,e.parecer,e.copy,e.criterio,e.trecho,e.delegacao?.criterio,e.funcionario].filter(Boolean).join('\n'))}
+$('ajuste').hidden=!['recebida para montagem','precisa de direção','conferência interna','revisado internamente'].includes(d.estado)}
+$('lista').onchange=()=>{id=$('lista').value;last='';$('det').replaceChildren();$('ajuste').hidden=true;show().catch(err)};
+function err(e){$('msg').textContent=e.message}
+const opcoes=__OPCOES_VIDEO__;
+$('cliente').replaceChildren(...opcoes.map(c=>new Option(c.nome,c.id)));
+function mostrarMaterial(){
+ const c=opcoes.find(c=>c.id===$('cliente').value);
+ const material=c?.material;
+ $('montar').hidden=!material;
+ $('projeto').textContent=material?material.titulo+' · tarefa '+material.projeto+' · '+material.fotos+' fotos conferidas':'A montagem deste cliente precisa de fotos ou vídeos vinculados ao pedido.';
+ $('roteiro').href='/trabalho?'+new URLSearchParams({cliente:c.id,tipo:'roteiro'})+'#novo';
+ $('roteiro').textContent=material?'Pedir roteiro para outro vídeo':'Começar pelo roteiro deste cliente';
+}
+const rascunhos=new Map(),tentativas=new Map();
+$('cliente').onchange=()=>{
+ $('pedido').value=rascunhos.get($('cliente').value)||'';
+ mostrarMaterial();
+};
+$('pedido').oninput=()=>rascunhos.set($('cliente').value,$('pedido').value);
+$('cliente').value=opcoes.find(c=>c.material)?.id||opcoes[0].id;
+mostrarMaterial();
+$('criar').onclick=async()=>{const c=opcoes.find(c=>c.id===$('cliente').value);if(!c?.material)return;
+ const pedido={cliente:c.id,projeto:c.material.projeto,modo:$('modo').value,pedido:$('pedido').value},assinatura=JSON.stringify(pedido);
+ if(!tentativas.has(assinatura))tentativas.set(assinatura,crypto.randomUUID());
+ try{$('criar').disabled=$('cliente').disabled=$('pedido').disabled=$('modo').disabled=true;const v=await api('',post({...pedido,chave:tentativas.get(assinatura)}));tentativas.delete(assinatura);id=v.id;rascunhos.delete(c.id);$('pedido').value='';await lista();await show()}catch(e){err(e)}finally{$('criar').disabled=$('cliente').disabled=$('pedido').disabled=$('modo').disabled=false}};
+$('voltar').onclick=async()=>{try{$('voltar').disabled=true;await api('/'+id,post({evento:d.historico.length,motivo:$('motivo').value}));$('motivo').value='';await show()}catch(e){err(e)}finally{$('voltar').disabled=false}};
+await lista();const inicial=new URLSearchParams(location.search).get('demanda');if([...$('lista').options].some(o=>o.value===inicial)){id=inicial;$('lista').value=inicial;await show()}setInterval(()=>show().catch(err),2500);
+</script></html>

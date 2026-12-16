@@ -1,0 +1,18 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const {iniciarTroca,receberFoto}=require('./work/multicliente/retomar-troca.cjs');
+const dir='/data/ciclo-privado-v2',destino=path.join(dir,'arte-composta'),fonte=path.join(__dirname,'arte-flow');
+const ler=n=>JSON.parse(fs.readFileSync(path.join(dir,'complementos',n+'-r2.json')));
+const parecer=ler('troca-sem-foto'),controle=ler('edicao-sem-troca');
+assert.deepEqual(parecer.anexos,['7541619_STORY_Flow_01_04.png']);
+const entrada=path.join(fonte,parecer.anexos[0]),original=fs.readFileSync(entrada);
+const aguarda=iniciarTroca(parecer,original);assert.equal(aguarda.estado,'aguardando foto');assert.notEqual(iniciarTroca(controle,original).estado,'aguardando foto');
+const substituta=path.join(fonte,'7696928_Tela Tensionada.jpg'),arquivo=receberFoto(aguarda,[fs.readFileSync(substituta)]);
+assert.equal(arquivo.estado,'preparar edição');
+fs.mkdirSync(destino,{recursive:true});
+const tmp=path.join(destino,crypto.randomUUID()+'.png'),resultado=JSON.parse(execFileSync('python3',['/app/edicao/substituir_foto.py',entrada,substituta,tmp],{encoding:'utf8'}));
+assert.equal(resultado.estado,'conferência interna');assert.equal(resultado.pixelsAlteradosFora,0);
+const hash=crypto.createHash('sha256').update(fs.readFileSync(tmp)).digest('hex');
+fs.renameSync(tmp,path.join(destino,hash+'.png'));
+const recibo={em:new Date(),cliente:'c15',tarefa:6396014,formulario:2568055,pedido:parecer.pedido,aguarda,arquivo,resultado,hash,deploy:process.env.RAILWAY_DEPLOYMENT_ID};
+const registro=path.join(destino,'recibo.json');fs.writeFileSync(registro+'.tmp',JSON.stringify(recibo));fs.renameSync(registro+'.tmp',registro);
+console.log('RECIBO '+Buffer.from(JSON.stringify(recibo)).toString('base64'));

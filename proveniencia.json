@@ -1,0 +1,1401 @@
+{
+  "servicos": {
+    "laboratorio": {
+      "implantacao": "c244be28-950d-4a30-89ec-f2c76a30788d",
+      "arquivos": {
+        "aprendizados-redacao.mjs": {
+          "noContainer": "edc9617e7b0f3c48ff9bf13489fee1d9c7724344dbcb3dfc6d3e955654711ce4",
+          "noPacote": "edc9617e7b0f3c48ff9bf13489fee1d9c7724344dbcb3dfc6d3e955654711ce4",
+          "tratamento": "original"
+        },
+        "apresentacao/agentes.html": {
+          "noContainer": "95bb813a237f0e568175cc75604d4b3a8fa3eb255a3de788ee7e281756f57f7c",
+          "noPacote": "95bb813a237f0e568175cc75604d4b3a8fa3eb255a3de788ee7e281756f57f7c",
+          "tratamento": "original"
+        },
+        "apresentacao/alinhamento.cjs": {
+          "noContainer": "2f8e4f4b3bc1f89370f0b3fbf73c873610535f3ccc28957d4f7cfa726cd95730",
+          "noPacote": "2f8e4f4b3bc1f89370f0b3fbf73c873610535f3ccc28957d4f7cfa726cd95730",
+          "tratamento": "original"
+        },
+        "apresentacao/alternativas-cena.cjs": {
+          "noContainer": "9b4f0c89dc289f9bf02587fab684fc4abc533ff658bdf2ccb82121e1619bd9a7",
+          "noPacote": "9b4f0c89dc289f9bf02587fab684fc4abc533ff658bdf2ccb82121e1619bd9a7",
+          "tratamento": "original"
+        },
+        "apresentacao/comparar-decisoes.cjs": {
+          "noContainer": "7277bf8ee41c9c46a93f5840a48c96bd9d3ca9331627c906dba55d2c492d63a0",
+          "noPacote": "7277bf8ee41c9c46a93f5840a48c96bd9d3ca9331627c906dba55d2c492d63a0",
+          "tratamento": "original"
+        },
+        "apresentacao/conferir-titulos.cjs": {
+          "noContainer": "5ed3d3fa1fdf9f7be4309a1449915a308f0e8329f79fa6934989a1365040f568",
+          "noPacote": "5ed3d3fa1fdf9f7be4309a1449915a308f0e8329f79fa6934989a1365040f568",
+          "tratamento": "original"
+        },
+        "apresentacao/criterios-autorais.cjs": {
+          "noContainer": "31b2cac7a7b0c6b0411c69bb40e0b7fbdf9b31380d8f5354a2136e3b2013edd0",
+          "noPacote": "31b2cac7a7b0c6b0411c69bb40e0b7fbdf9b31380d8f5354a2136e3b2013edd0",
+          "tratamento": "original"
+        },
+        "apresentacao/edicao.cjs": {
+          "noContainer": "d60d82e562e8503a4c8f62b357b688e7cfffa322f5e41514db9dc7f881928e79",
+          "noPacote": "d60d82e562e8503a4c8f62b357b688e7cfffa322f5e41514db9dc7f881928e79",
+          "tratamento": "original"
+        },
+        "apresentacao/formato.cjs": {
+          "noContainer": "23447fe5cf407175fa90f3e17bf1f3c71e8c8ea40a0273192b4b27addad3dcee",
+          "noPacote": "23447fe5cf407175fa90f3e17bf1f3c71e8c8ea40a0273192b4b27addad3dcee",
+          "tratamento": "original"
+        },
+        "apresentacao/gerar.cjs": {
+          "noContainer": "01bec702e7307cb98c5508bd5b37727762807911f323859c03f1e2418973a72d",
+          "noPacote": "01bec702e7307cb98c5508bd5b37727762807911f323859c03f1e2418973a72d",
+          "tratamento": "original"
+        },
+        "apresentacao/index.html": {
+          "noContainer": "3f3a167c13b11da01f60be63bdce8717de1b49095e31fbf00a9fa122bec24b52",
+          "noPacote": "e661914d11b8e2f6d8f52815607a842532881686c21aaea673826e5d93faf911",
+          "tratamento": "adaptado para distribuição"
+        },
+        "apresentacao/leitura-publica.cjs": {
+          "noContainer": "def223acc5efba558f09246126eebf990db346e558472394a0ecdc4d17ee5d5b",
+          "noPacote": "def223acc5efba558f09246126eebf990db346e558472394a0ecdc4d17ee5d5b",
+          "tratamento": "original"
+        },
+        "apresentacao/prontidao.html": {
+          "noContainer": "5398a06e9249ecd51e6541edb9a5dc777a054304b7b6ff8d1042296700fc013f",
+          "noPacote": "e661914d11b8e2f6d8f52815607a842532881686c21aaea673826e5d93faf911",
+          "tratamento": "adaptado para distribuição"
+        },
+        "apresentacao/refazer.cjs": {
+          "noContainer": "8b65dc1971729bab3d83b104b3c9fcfda79ebd80e293eb25be080b4eb6955d05",
+          "noPacote": "8b65dc1971729bab3d83b104b3c9fcfda79ebd80e293eb25be080b4eb6955d05",
+          "tratamento": "original"
+        },
+        "apresentacao/reparar-publico.cjs": {
+          "noContainer": "cbb0b19d3ccd03c27003a10a92e131eddb064981a3f7d05f8a05309fb0f0b10d",
+          "noPacote": "cbb0b19d3ccd03c27003a10a92e131eddb064981a3f7d05f8a05309fb0f0b10d",
+          "tratamento": "original"
+        },
+        "apresentacao/revisao-temas.cjs": {
+          "noContainer": "fcd3632efa4111128e80183b540fe3ad43d05a0d49254faeb638fb87b5ca3b13",
+          "noPacote": "fcd3632efa4111128e80183b540fe3ad43d05a0d49254faeb638fb87b5ca3b13",
+          "tratamento": "original"
+        },
+        "apresentacao/revisar-mes.cjs": {
+          "noContainer": "f554b381e70e48bb4227df2b397b98542c176ecc91fd65aaba6ef92bfc0189b5",
+          "noPacote": "f554b381e70e48bb4227df2b397b98542c176ecc91fd65aaba6ef92bfc0189b5",
+          "tratamento": "original"
+        },
+        "apresentacao/semanas.cjs": {
+          "noContainer": "eba6c4db69f9796b2f0f732cddd66d945db20acc0c456727547d37fd6bfdb34e",
+          "noPacote": "eba6c4db69f9796b2f0f732cddd66d945db20acc0c456727547d37fd6bfdb34e",
+          "tratamento": "original"
+        },
+        "apresentacao/trabalho.html": {
+          "noContainer": "8fda98306460ee0392671941cf4342f88ec66bb63761bfc97508819cdb738a7b",
+          "noPacote": "8fda98306460ee0392671941cf4342f88ec66bb63761bfc97508819cdb738a7b",
+          "tratamento": "original"
+        },
+        "apresentacao/variedade.cjs": {
+          "noContainer": "8c18b02e44a281a4841697f97720ba430b5777404b87da9eecb76f020cdd8a8c",
+          "noPacote": "8c18b02e44a281a4841697f97720ba430b5777404b87da9eecb76f020cdd8a8c",
+          "tratamento": "original"
+        },
+        "apresentar.mjs": {
+          "noContainer": "107921690f15d15ef530bdcbdc3205b7a1403bb3d10dd6c2ddebc66d5a254f03",
+          "noPacote": "107921690f15d15ef530bdcbdc3205b7a1403bb3d10dd6c2ddebc66d5a254f03",
+          "tratamento": "original"
+        },
+        "atividade-do-agente.mjs": {
+          "noContainer": "3d65961638eb383630d653bf45ed707736e777189e993ec906164d00b9efb670",
+          "noPacote": "3d65961638eb383630d653bf45ed707736e777189e993ec906164d00b9efb670",
+          "tratamento": "original"
+        },
+        "bases-da-equipe.mjs": {
+          "noContainer": "a00c97748220376c7a602f8541ee951f2a1d8bc230707dc94c23e606d5a8b5bc",
+          "noPacote": "a00c97748220376c7a602f8541ee951f2a1d8bc230707dc94c23e606d5a8b5bc",
+          "tratamento": "original"
+        },
+        "candidatos.mjs": {
+          "noContainer": "9c44934f445f481c8869757cebf3e20bf081560b745c400f52c6f3530e7b6c71",
+          "noPacote": "9c44934f445f481c8869757cebf3e20bf081560b745c400f52c6f3530e7b6c71",
+          "tratamento": "original"
+        },
+        "carteira-teste/arte-no-servidor.cjs": {
+          "noContainer": "83d8bf2b330bfd8203d5651b792378c10a6051668a923ad29273f86aed7ba9e7",
+          "noPacote": "83d8bf2b330bfd8203d5651b792378c10a6051668a923ad29273f86aed7ba9e7",
+          "tratamento": "original"
+        },
+        "carteira-teste/base-da-refacao.cjs": {
+          "noContainer": "499c2be6a717a387fff9011988b0492a72c9632053654b49c5ad569b778754b6",
+          "noPacote": "499c2be6a717a387fff9011988b0492a72c9632053654b49c5ad569b778754b6",
+          "tratamento": "original"
+        },
+        "carteira-teste/bateria.cjs": {
+          "noContainer": "25d424f774c4cb26f720c2cacb6522ee23c46535ed2c7fb0c761c31680f5c20d",
+          "noPacote": "25d424f774c4cb26f720c2cacb6522ee23c46535ed2c7fb0c761c31680f5c20d",
+          "tratamento": "original"
+        },
+        "carteira-teste/calendario-entrega.cjs": {
+          "noContainer": "f50c17d3cf3173419be1707178218471d8d56e961daaa2500ed9d4192cdd08d7",
+          "noPacote": "f50c17d3cf3173419be1707178218471d8d56e961daaa2500ed9d4192cdd08d7",
+          "tratamento": "original"
+        },
+        "carteira-teste/catalogo-planos.cjs": {
+          "noContainer": "8ca93f0038a9ce68ff1b494bbb06ae28abafa14878d812d8631b21d80ea184cc",
+          "noPacote": "8ca93f0038a9ce68ff1b494bbb06ae28abafa14878d812d8631b21d80ea184cc",
+          "tratamento": "original"
+        },
+        "carteira-teste/comparacao-do-formulario.cjs": {
+          "noContainer": "7dd1a378434240fc34c90c7c8830c01f4513dd37a570d962681a863730ba9f58",
+          "noPacote": "7dd1a378434240fc34c90c7c8830c01f4513dd37a570d962681a863730ba9f58",
+          "tratamento": "original"
+        },
+        "carteira-teste/complementos.cjs": {
+          "noContainer": "d57ed3cbe129f20cfd39b7624d811538709a3ec3f73d46e809793b6b6730a286",
+          "noPacote": "d57ed3cbe129f20cfd39b7624d811538709a3ec3f73d46e809793b6b6730a286",
+          "tratamento": "original"
+        },
+        "carteira-teste/direcao-da-copy.cjs": {
+          "noContainer": "abcc9e484ab42bfdc21d1fe6a8d2ad00ee9e82cdb13c4d7301f3bc92e015c1fc",
+          "noPacote": "abcc9e484ab42bfdc21d1fe6a8d2ad00ee9e82cdb13c4d7301f3bc92e015c1fc",
+          "tratamento": "original"
+        },
+        "carteira-teste/edicao-localizada.cjs": {
+          "noContainer": "15526320d8b78988ebc2bc65b93d4b68218a298d2d53fcf29992db8d023fafd4",
+          "noPacote": "15526320d8b78988ebc2bc65b93d4b68218a298d2d53fcf29992db8d023fafd4",
+          "tratamento": "original"
+        },
+        "carteira-teste/entrega-copy.cjs": {
+          "noContainer": "32179fe561072d890cdc3120604cba4a2611ee0b93df991047a6efa20a374774",
+          "noPacote": "32179fe561072d890cdc3120604cba4a2611ee0b93df991047a6efa20a374774",
+          "tratamento": "original"
+        },
+        "carteira-teste/fontes-do-pedido.cjs": {
+          "noContainer": "221388d44b08e491ad0a8633ed4701bbfb5293a191adda93584584875b0a3538",
+          "noPacote": "221388d44b08e491ad0a8633ed4701bbfb5293a191adda93584584875b0a3538",
+          "tratamento": "original"
+        },
+        "carteira-teste/formato-inferencia.mjs": {
+          "noContainer": "c559c7e91b630834850884b01978646d88277c28f15909e13c01b86eca894412",
+          "noPacote": "c559c7e91b630834850884b01978646d88277c28f15909e13c01b86eca894412",
+          "tratamento": "original"
+        },
+        "carteira-teste/historico-equipe.cjs": {
+          "noContainer": "acd61cab4d3d4e15c085964f3fc0ba919ed7727de7c27325fe430fd826d853b5",
+          "noPacote": "acd61cab4d3d4e15c085964f3fc0ba919ed7727de7c27325fe430fd826d853b5",
+          "tratamento": "original"
+        },
+        "carteira-teste/infer.mjs": {
+          "noContainer": "dbba457d0b73d6bb4118c50d1457194383725f9eb95d090c0e84e2e4976bc2b9",
+          "noPacote": "dbba457d0b73d6bb4118c50d1457194383725f9eb95d090c0e84e2e4976bc2b9",
+          "tratamento": "original"
+        },
+        "carteira-teste/interpretar-arte-r2.cjs": {
+          "noContainer": "df261bffe90ff80d7b40f3e120b478414c04c436ce6cd657b6741e516f714305",
+          "noPacote": "df261bffe90ff80d7b40f3e120b478414c04c436ce6cd657b6741e516f714305",
+          "tratamento": "original"
+        },
+        "carteira-teste/interpretar-arte.cjs": {
+          "noContainer": "8bcb8b9ed367215224e1825d11054f11729cefe41834a452bbd012d274cd095d",
+          "noPacote": "8bcb8b9ed367215224e1825d11054f11729cefe41834a452bbd012d274cd095d",
+          "tratamento": "original"
+        },
+        "carteira-teste/lote.cjs": {
+          "noContainer": "022c31beea93db240b1397504551894d077be7bfd67cac5b6627dcdbdf9cae49",
+          "noPacote": "022c31beea93db240b1397504551894d077be7bfd67cac5b6627dcdbdf9cae49",
+          "tratamento": "original"
+        },
+        "carteira-teste/meses-do-pedido.cjs": {
+          "noContainer": "4b30a51c8d4341a0c7d9936621589ba6ad8ec381ad27e3c52047c12fd1e9f885",
+          "noPacote": "4b30a51c8d4341a0c7d9936621589ba6ad8ec381ad27e3c52047c12fd1e9f885",
+          "tratamento": "original"
+        },
+        "carteira-teste/midia-do-pedido.cjs": {
+          "noContainer": "62bcb3569d5327c68787e86580c9702434bb6c4285f6d2fdb8ea7ed821f5f024",
+          "noPacote": "62bcb3569d5327c68787e86580c9702434bb6c4285f6d2fdb8ea7ed821f5f024",
+          "tratamento": "original"
+        },
+        "carteira-teste/orientacoes-redacao.cjs": {
+          "noContainer": "328db3765e0332e10de954209c4b7272b6163eab0d9baf7ffe032a8de666760d",
+          "noPacote": "328db3765e0332e10de954209c4b7272b6163eab0d9baf7ffe032a8de666760d",
+          "tratamento": "original"
+        },
+        "carteira-teste/parecer-da-versao.cjs": {
+          "noContainer": "f3f026d44c6246440c4161cf23c7d80ab898ad890d76f0e4ea43efee802789ec",
+          "noPacote": "f3f026d44c6246440c4161cf23c7d80ab898ad890d76f0e4ea43efee802789ec",
+          "tratamento": "original"
+        },
+        "carteira-teste/pedido-trabalho.cjs": {
+          "noContainer": "ea61f6e2861715604a563b82efececd73617519244660c36b46d344b356d402b",
+          "noPacote": "ea61f6e2861715604a563b82efececd73617519244660c36b46d344b356d402b",
+          "tratamento": "original"
+        },
+        "carteira-teste/recibo-gerencia.cjs": {
+          "noContainer": "36fab8260eeba9e3f7a0c778a42a8292463c8e1ef765af176b3d99bba83f8b0f",
+          "noPacote": "36fab8260eeba9e3f7a0c778a42a8292463c8e1ef765af176b3d99bba83f8b0f",
+          "tratamento": "original"
+        },
+        "carteira-teste/refacao-gerencial.cjs": {
+          "noContainer": "137743929463d27d68d0c036264b72434ae371d5f0b5b901ece1285517a0a616",
+          "noPacote": "137743929463d27d68d0c036264b72434ae371d5f0b5b901ece1285517a0a616",
+          "tratamento": "original"
+        },
+        "carteira-teste/reserva-editorial.cjs": {
+          "noContainer": "26d1b9a60507d2879ec026282571b2d3362a2fb9fd9d88f92a011d068e9f30e5",
+          "noPacote": "26d1b9a60507d2879ec026282571b2d3362a2fb9fd9d88f92a011d068e9f30e5",
+          "tratamento": "original"
+        },
+        "carteira-teste/revisao-legenda.cjs": {
+          "noContainer": "e3a2b22cbe8256f41045d46e459402b446778dac4740196717f4adb89c4830df",
+          "noPacote": "e3a2b22cbe8256f41045d46e459402b446778dac4740196717f4adb89c4830df",
+          "tratamento": "original"
+        },
+        "carteira-teste/selecao-editorial.cjs": {
+          "noContainer": "30407e282194ac16e1ec2641b9d8d7d157a21bf1b224cce03dee6bce2764eb13",
+          "noPacote": "30407e282194ac16e1ec2641b9d8d7d157a21bf1b224cce03dee6bce2764eb13",
+          "tratamento": "original"
+        },
+        "carteira-teste/versao-execucao.cjs": {
+          "noContainer": "4dcbc80c7de7a7764d5894cd6cd1922dff8764e75c1228f56f72a8d41a66373d",
+          "noPacote": "4dcbc80c7de7a7764d5894cd6cd1922dff8764e75c1228f56f72a8d41a66373d",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/cache-auditoria.cjs": {
+          "noContainer": "4e40b2a54adf9cba0bbca1dddc5dd8d91ccf658f1f2217698885082d02366f82",
+          "noPacote": "4e40b2a54adf9cba0bbca1dddc5dd8d91ccf658f1f2217698885082d02366f82",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/conector-leitura.cjs": {
+          "noContainer": "98cefe92981801bc8922fd1959633dd48567c105748209f3c1f4aa79729f2564",
+          "noPacote": "98cefe92981801bc8922fd1959633dd48567c105748209f3c1f4aa79729f2564",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/consulta-editorial.cjs": {
+          "noContainer": "8085c50c1fecd5970c65d82893f943e15caf6ab9febac5cdcb32fc85131404bc",
+          "noPacote": "8085c50c1fecd5970c65d82893f943e15caf6ab9febac5cdcb32fc85131404bc",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/afirmacoes.cjs": {
+          "noContainer": "9ca6a4327e747e0feb8dd87604e51844c61b5d9ab9afb7f5e08d5c76224e8a68",
+          "noPacote": "9ca6a4327e747e0feb8dd87604e51844c61b5d9ab9afb7f5e08d5c76224e8a68",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/andamento-mensal.cjs": {
+          "noContainer": "e652f381550764946bf802689c3ceafdda684c48ee4275d218706350997feed8",
+          "noPacote": "e652f381550764946bf802689c3ceafdda684c48ee4275d218706350997feed8",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/auditoria-ficha.cjs": {
+          "noContainer": "14cd9c7926418931b761284af50006bd7f8aa003653517f84cb4f7261b18202e",
+          "noPacote": "14cd9c7926418931b761284af50006bd7f8aa003653517f84cb4f7261b18202e",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/avulsa.cjs": {
+          "noContainer": "d341e669f99a2160fd39e54141bd31186d6fa7510562b3bf32aa86ef984314e0",
+          "noPacote": "d341e669f99a2160fd39e54141bd31186d6fa7510562b3bf32aa86ef984314e0",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/bastidores.cjs": {
+          "noContainer": "45affbb839408c9c66c9a81e465ca3a6a9b20bbf9694060aa2018678f204fd01",
+          "noPacote": "45affbb839408c9c66c9a81e465ca3a6a9b20bbf9694060aa2018678f204fd01",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/bruto-informado.cjs": {
+          "noContainer": "ad5870dedbbf0a5e7ad0f886640d0f4500284420d07768bd4a073d3801fccf8b",
+          "noPacote": "ad5870dedbbf0a5e7ad0f886640d0f4500284420d07768bd4a073d3801fccf8b",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/busca-ampliada.cjs": {
+          "noContainer": "ee02b53df97b636e001b8f249443900d56ef2d8977fcb481a97bdfec90bed923",
+          "noPacote": "ee02b53df97b636e001b8f249443900d56ef2d8977fcb481a97bdfec90bed923",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/buscar-avulsa.cjs": {
+          "noContainer": "f5ccde35aeb4f70401d33f0d0b6e637b6c3e09f7e83eaf7f5d4091da12e5954b",
+          "noPacote": "f5ccde35aeb4f70401d33f0d0b6e637b6c3e09f7e83eaf7f5d4091da12e5954b",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/calendario-etapas.cjs": {
+          "noContainer": "0a3d4f1d4e613e854502955445233fc2225075883e5c7ca6906ee79d54833ea0",
+          "noPacote": "0a3d4f1d4e613e854502955445233fc2225075883e5c7ca6906ee79d54833ea0",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/clientes.cjs": {
+          "noContainer": "e05607f7f4b3cbeecce64a4c832e90d0ab70a379864c0e0f0d49527b3a29f4c1",
+          "noPacote": "e05607f7f4b3cbeecce64a4c832e90d0ab70a379864c0e0f0d49527b3a29f4c1",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/cobertura.cjs": {
+          "noContainer": "0a420531ceb04ca1ef6684b8c3f716d9a2838278fb485bd72136d99bbbbad6a8",
+          "noPacote": "c4a49a15e747982935d12da07b0924a1afea6ce9b8f5d77cbb4640c18d7aaea5",
+          "tratamento": "adaptado para distribuição"
+        },
+        "carteira-teste/work/multicliente/coletar.cjs": {
+          "noContainer": "f47712f310a402438240129ce7e4965afc099761cd89bf281b9e2fa57386bb15",
+          "noPacote": "f47712f310a402438240129ce7e4965afc099761cd89bf281b9e2fa57386bb15",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/comparar-enfoques.cjs": {
+          "noContainer": "1dd79cce11d9d735970c246980abe5242b3e4eb8b960cfb0ec45be179851dcdd",
+          "noPacote": "1dd79cce11d9d735970c246980abe5242b3e4eb8b960cfb0ec45be179851dcdd",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/conflito-enquete.cjs": {
+          "noContainer": "eea97a2a9ac90631d7ee2eca0130664a63fa91d959059f58825a8d9cde6cc638",
+          "noPacote": "eea97a2a9ac90631d7ee2eca0130664a63fa91d959059f58825a8d9cde6cc638",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/duracao-roteiro.cjs": {
+          "noContainer": "e917ed81affb0dde60509cb9157c8fcef3488f8cb39d2f9d7cc9d0f3b195a4a6",
+          "noPacote": "e917ed81affb0dde60509cb9157c8fcef3488f8cb39d2f9d7cc9d0f3b195a4a6",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/editor.cjs": {
+          "noContainer": "f53f296bbb75a656327c0e7409d48d1bfc7a1aed6061da7763a3c7a88337ca70",
+          "noPacote": "f53f296bbb75a656327c0e7409d48d1bfc7a1aed6061da7763a3c7a88337ca70",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/email.cjs": {
+          "noContainer": "78e8b2a6f60bcc6c928409c8843763800cb77c8a4d51d2d023fc743dcc4ee228",
+          "noPacote": "78e8b2a6f60bcc6c928409c8843763800cb77c8a4d51d2d023fc743dcc4ee228",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/escopo.cjs": {
+          "noContainer": "faf09d61f01520dae774fde810dc1a17d92ed2ed2427da332d6465eec082f20a",
+          "noPacote": "faf09d61f01520dae774fde810dc1a17d92ed2ed2427da332d6465eec082f20a",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/etapas.cjs": {
+          "noContainer": "1c2e6405ea94f72dc7684ad63364acd29bc7b17acf36a7f025ec4c0f38d1d5b2",
+          "noPacote": "1c2e6405ea94f72dc7684ad63364acd29bc7b17acf36a7f025ec4c0f38d1d5b2",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/fases-do-pedido.cjs": {
+          "noContainer": "e60be716c5001b945935d77d0893a45a7ccc6e4786ee5f192a21f4ca03b72045",
+          "noPacote": "e60be716c5001b945935d77d0893a45a7ccc6e4786ee5f192a21f4ca03b72045",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/fechamento-avulsa.cjs": {
+          "noContainer": "87b28a21ab2640181fbc24fc88c306aa22017851d58e5618e83aea036a03af5c",
+          "noPacote": "87b28a21ab2640181fbc24fc88c306aa22017851d58e5618e83aea036a03af5c",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/fidelidade.cjs": {
+          "noContainer": "5030009752859f6c42a32e2e9156d73ee7308a7035307f30079a6e74287105dc",
+          "noPacote": "5030009752859f6c42a32e2e9156d73ee7308a7035307f30079a6e74287105dc",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/fontes.cjs": {
+          "noContainer": "fd37e1d4a2eb7380699f14a97c8b5892e841260802046fc8079755d875f77398",
+          "noPacote": "fd37e1d4a2eb7380699f14a97c8b5892e841260802046fc8079755d875f77398",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/formatos.cjs": {
+          "noContainer": "80e24878ca7cebc8c11e0362ba6874b52bb35e68ae5e14ac5c3bbb75b0ee7537",
+          "noPacote": "80e24878ca7cebc8c11e0362ba6874b52bb35e68ae5e14ac5c3bbb75b0ee7537",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/historico.cjs": {
+          "noContainer": "6a09d452b171270031ab225b1ce1eb72beb5baf52a38cbae9edad819369abed8",
+          "noPacote": "6a09d452b171270031ab225b1ce1eb72beb5baf52a38cbae9edad819369abed8",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/historicos.cjs": {
+          "noContainer": "70d9965a30282b27f5c5bdd7ebf81978ca78402b73f14e7d196e74588ac9096b",
+          "noPacote": "70d9965a30282b27f5c5bdd7ebf81978ca78402b73f14e7d196e74588ac9096b",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/interpretar-refacao.cjs": {
+          "noContainer": "10e9c4598b697b79b8bad9f9e3e589034545c4410f10b0ca3360b9b793df4e42",
+          "noPacote": "10e9c4598b697b79b8bad9f9e3e589034545c4410f10b0ca3360b9b793df4e42",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/leitura-relatorio.cjs": {
+          "noContainer": "b24d9f57dfec27bef6ca956716d27d1ab942b0baf2ef17f2931008338e939d82",
+          "noPacote": "b24d9f57dfec27bef6ca956716d27d1ab942b0baf2ef17f2931008338e939d82",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/ler-arte.cjs": {
+          "noContainer": "92b2f76392e3410b2e5a5411a11e8dad5cd5b9427b1e5fb534741c6c38ff1c5f",
+          "noPacote": "92b2f76392e3410b2e5a5411a11e8dad5cd5b9427b1e5fb534741c6c38ff1c5f",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/ler-documento.py": {
+          "noContainer": "9726a08a92acc07732bdd4cfb3b6c90d2a8f67a4208f85cfc0d3e47cc5ded4eb",
+          "noPacote": "9726a08a92acc07732bdd4cfb3b6c90d2a8f67a4208f85cfc0d3e47cc5ded4eb",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/medidas.cjs": {
+          "noContainer": "5a6efd0f557391a395970ba17dea986fd1449e808611f8e4d40e5577f36a147d",
+          "noPacote": "5a6efd0f557391a395970ba17dea986fd1449e808611f8e4d40e5577f36a147d",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/originais-site.cjs": {
+          "noContainer": "88442763274f3df304a175a78c489d8732e03d995a7b87c5cedda56aa633b9d7",
+          "noPacote": "88442763274f3df304a175a78c489d8732e03d995a7b87c5cedda56aa633b9d7",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/pedido-formato.cjs": {
+          "noContainer": "25d9771b8bed47230a4c805410c1db017026db9d6d74349c94b12f2a642de326",
+          "noPacote": "25d9771b8bed47230a4c805410c1db017026db9d6d74349c94b12f2a642de326",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/pendencia-operacional.cjs": {
+          "noContainer": "ec61adb4ac82eabf5bf9d5af7091bf50eab8e16c10409ec6ff3289b2905baaa4",
+          "noPacote": "ec61adb4ac82eabf5bf9d5af7091bf50eab8e16c10409ec6ff3289b2905baaa4",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/prazos.cjs": {
+          "noContainer": "2e58c96724a9ab1a1e336e30b295ae338f584016211375f479a49aecb76bef18",
+          "noPacote": "2e58c96724a9ab1a1e336e30b295ae338f584016211375f479a49aecb76bef18",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/provas-ficha.cjs": {
+          "noContainer": "4c4e0483c1b31be1a378492030c6007814739a1aa7c68ca753881883e9d1b154",
+          "noPacote": "4c4e0483c1b31be1a378492030c6007814739a1aa7c68ca753881883e9d1b154",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/recibo-auditoria.cjs": {
+          "noContainer": "b40a25efac14ae9fc988a54216de2019378de4d55ff097460692458ca60ffba9",
+          "noPacote": "b40a25efac14ae9fc988a54216de2019378de4d55ff097460692458ca60ffba9",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/redacao-conta.cjs": {
+          "noContainer": "b6cc48c870d4bab66e6b917622e9f6fab4288f26dcd70d75c984b43ef5e15fa1",
+          "noPacote": "b6cc48c870d4bab66e6b917622e9f6fab4288f26dcd70d75c984b43ef5e15fa1",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/refacao-documental.cjs": {
+          "noContainer": "8a71d580ccbf0467b337352c2d5a51565979b8b904b016fe85e5d464a2bc48d3",
+          "noPacote": "8a71d580ccbf0467b337352c2d5a51565979b8b904b016fe85e5d464a2bc48d3",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/retomar-troca.cjs": {
+          "noContainer": "70ee111a7718510b0d5f9da1372826ebf575af872f70e3b284c6b793db116e9a",
+          "noPacote": "70ee111a7718510b0d5f9da1372826ebf575af872f70e3b284c6b793db116e9a",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/reunioes.cjs": {
+          "noContainer": "18a15e1bc47c198059e5fb668c378b968249a6e43558b7b80eb6624b938995e6",
+          "noPacote": "18a15e1bc47c198059e5fb668c378b968249a6e43558b7b80eb6624b938995e6",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/revisao-linguagem.cjs": {
+          "noContainer": "6351b800752c72ad741bd236b1d7b171674ad2517d40b99f282e7d68585f1738",
+          "noPacote": "6351b800752c72ad741bd236b1d7b171674ad2517d40b99f282e7d68585f1738",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/ritmo-mensal.cjs": {
+          "noContainer": "3396d8e325fa0a0b70a868e702edf63e5378029fa062da5885cec0da29f151a6",
+          "noPacote": "3396d8e325fa0a0b70a868e702edf63e5378029fa062da5885cec0da29f151a6",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/rotas.cjs": {
+          "noContainer": "ff5406143de9366266fcfa09725402d563bc342cc438d1234fded956c3cb359f",
+          "noPacote": "ff5406143de9366266fcfa09725402d563bc342cc438d1234fded956c3cb359f",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/roteiro-cenas.cjs": {
+          "noContainer": "989acbce4a88ffaaf1cb42099cf567d70213eefe232b23b4cff594fe83be6c37",
+          "noPacote": "989acbce4a88ffaaf1cb42099cf567d70213eefe232b23b4cff594fe83be6c37",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/store.cjs": {
+          "noContainer": "9b7f3f865b4fa612df075829be6349d3d797637340454ba4662e49740d464f15",
+          "noPacote": "9b7f3f865b4fa612df075829be6349d3d797637340454ba4662e49740d464f15",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/texto-formulario.cjs": {
+          "noContainer": "458120a16b5cc53bb09c9710885f05150c8c7acec22f7fadc9e05cee5dba57b5",
+          "noPacote": "458120a16b5cc53bb09c9710885f05150c8c7acec22f7fadc9e05cee5dba57b5",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/trechos-legenda.cjs": {
+          "noContainer": "16790e7a2270c4cd830b241cd93e2c84958273b038326be7e50529e2379e34cf",
+          "noPacote": "16790e7a2270c4cd830b241cd93e2c84958273b038326be7e50529e2379e34cf",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/trilha-pedido.cjs": {
+          "noContainer": "5327c2b8e505b8aedd4f09d74ba0270d429607ea1edceb1f62de10c530697218",
+          "noPacote": "5327c2b8e505b8aedd4f09d74ba0270d429607ea1edceb1f62de10c530697218",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/validade-evento.cjs": {
+          "noContainer": "45a023aaeb6d2198aff918e14a93be4d077ddaa776726700968d67e24e636447",
+          "noPacote": "45a023aaeb6d2198aff918e14a93be4d077ddaa776726700968d67e24e636447",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/multicliente/worker.cjs": {
+          "noContainer": "c1940ab72a8a567032d5c679f913079827a66464dde2eecc90af070e4afaa83b",
+          "noPacote": "c1940ab72a8a567032d5c679f913079827a66464dde2eecc90af070e4afaa83b",
+          "tratamento": "original"
+        },
+        "carteira-teste/work/site/revisao-texto.cjs": {
+          "noContainer": "1679c2c7489871a6eeb5ea12e65495203987ea0d15f0ef47fb860b6e6205cad0",
+          "noPacote": "1679c2c7489871a6eeb5ea12e65495203987ea0d15f0ef47fb860b6e6205cad0",
+          "tratamento": "original"
+        },
+        "cenas.mjs": {
+          "noContainer": "938e2f1610b7e3dd09f9610863d6262f5db76bca088b3cc8abd1193df68b788c",
+          "noPacote": "938e2f1610b7e3dd09f9610863d6262f5db76bca088b3cc8abd1193df68b788c",
+          "tratamento": "original"
+        },
+        "conferencia-humana.mjs": {
+          "noContainer": "2f0778c031ee7783a27ecb198d5b8ffad697edcf98f2f6d214a290567b249dad",
+          "noPacote": "2f0778c031ee7783a27ecb198d5b8ffad697edcf98f2f6d214a290567b249dad",
+          "tratamento": "original"
+        },
+        "conferencia.mjs": {
+          "noContainer": "1c906341d569d3adab4125f10fc1ca771604f37b2dc79f5dc23f59c98215f71b",
+          "noPacote": "1c906341d569d3adab4125f10fc1ca771604f37b2dc79f5dc23f59c98215f71b",
+          "tratamento": "original"
+        },
+        "conta-bia.mjs": {
+          "noContainer": "ee03010aede861ef791410cfc3ea6ebba1f72d6eed6cebc39ecde5a6c1eefec9",
+          "noPacote": "ee03010aede861ef791410cfc3ea6ebba1f72d6eed6cebc39ecde5a6c1eefec9",
+          "tratamento": "original"
+        },
+        "controles.mjs": {
+          "noContainer": "888e46f22f6460f4bc04e450537f6ef0764ff87d725c2b343de157899fc37e8f",
+          "noPacote": "888e46f22f6460f4bc04e450537f6ef0764ff87d725c2b343de157899fc37e8f",
+          "tratamento": "original"
+        },
+        "coordenacao-do-video.mjs": {
+          "noContainer": "1fb3eb9d148eba2766d8943e10b6f177b925c12ee3a718c93090313301f49776",
+          "noPacote": "1fb3eb9d148eba2766d8943e10b6f177b925c12ee3a718c93090313301f49776",
+          "tratamento": "original"
+        },
+        "dados.mjs": {
+          "noContainer": "06c4efe6529cf42d1367d83c265601abcc6a717d3f3b905c24854cc2169d286d",
+          "noPacote": "06c4efe6529cf42d1367d83c265601abcc6a717d3f3b905c24854cc2169d286d",
+          "tratamento": "original"
+        },
+        "edicao/contraste_texto.py": {
+          "noContainer": "1de38c7e8d970285f55447ac98330c64fdfb67954715ac61587f0a24575f315b",
+          "noPacote": "1de38c7e8d970285f55447ac98330c64fdfb67954715ac61587f0a24575f315b",
+          "tratamento": "original"
+        },
+        "edicao/localizar_lamina.py": {
+          "noContainer": "7e719854cd91ad18dced0de95500359a5205582e55e09d04d67e54c865a27090",
+          "noPacote": "7e719854cd91ad18dced0de95500359a5205582e55e09d04d67e54c865a27090",
+          "tratamento": "original"
+        },
+        "edicao/localizar_luz.py": {
+          "noContainer": "8143a2aa264e89e007bf68f3cb4d75501af0a53990419818da8ed4f03a0672fe",
+          "noPacote": "8143a2aa264e89e007bf68f3cb4d75501af0a53990419818da8ed4f03a0672fe",
+          "tratamento": "original"
+        },
+        "edicao/margem_texto.py": {
+          "noContainer": "0592df6d38b051788fa59d4540ee0c7f37f7a9f18c9896ea85d678d7afc5d184",
+          "noPacote": "0592df6d38b051788fa59d4540ee0c7f37f7a9f18c9896ea85d678d7afc5d184",
+          "tratamento": "original"
+        },
+        "edicao/mesma_linha.py": {
+          "noContainer": "aa0d65bddd102b81ff0fc23fe1a69fa9b6c3d2afb1471f8fbfa993ec5a4962b4",
+          "noPacote": "aa0d65bddd102b81ff0fc23fe1a69fa9b6c3d2afb1471f8fbfa993ec5a4962b4",
+          "tratamento": "original"
+        },
+        "edicao/recorte_lateral.py": {
+          "noContainer": "27b5ecaa634eff05ea3d12da28cfa794542f5509485a935b8906670ed15cb2a6",
+          "noPacote": "27b5ecaa634eff05ea3d12da28cfa794542f5509485a935b8906670ed15cb2a6",
+          "tratamento": "original"
+        },
+        "edicao/remontar_carrossel.py": {
+          "noContainer": "595a0a1863e3befbf6f8f580f97fd04224bfe4691c138693a60f3a289da6411e",
+          "noPacote": "595a0a1863e3befbf6f8f580f97fd04224bfe4691c138693a60f3a289da6411e",
+          "tratamento": "original"
+        },
+        "edicao/substituir_foto.py": {
+          "noContainer": "b26a7d4817d7b7c5ec9d0e7348c7412310607f420e2b85a2211519b378018d64",
+          "noPacote": "b26a7d4817d7b7c5ec9d0e7348c7412310607f420e2b85a2211519b378018d64",
+          "tratamento": "original"
+        },
+        "equipe.html": {
+          "noContainer": "a2558f0c6d7d36ea188983caaeb4a8bb98cc52fa8b3827b5b11c2d43fe5850e2",
+          "noPacote": "a2558f0c6d7d36ea188983caaeb4a8bb98cc52fa8b3827b5b11c2d43fe5850e2",
+          "tratamento": "original"
+        },
+        "fluxo.mjs": {
+          "noContainer": "753a179f8159659752069a25f8cf8847ce6be3e9f97083c3186f1afd456dfa48",
+          "noPacote": "753a179f8159659752069a25f8cf8847ce6be3e9f97083c3186f1afd456dfa48",
+          "tratamento": "original"
+        },
+        "fontes-delegacao.mjs": {
+          "noContainer": "42ccb5dd9f898f2462aca24447c9a91cc368328b2d21b0f144f495c38846aedc",
+          "noPacote": "42ccb5dd9f898f2462aca24447c9a91cc368328b2d21b0f144f495c38846aedc",
+          "tratamento": "original"
+        },
+        "geracao-demo.mjs": {
+          "noContainer": "b1fc5a26236a002aef08fd2550ae9d92a1d931a322d6cf951661e5f4a4516b3d",
+          "noPacote": "b1fc5a26236a002aef08fd2550ae9d92a1d931a322d6cf951661e5f4a4516b3d",
+          "tratamento": "original"
+        },
+        "ideias.mjs": {
+          "noContainer": "ff6cb2b260d1ecef5f9a6bcab04ad86a490f2c23aa7e48b52e52de6bd06e9d47",
+          "noPacote": "ff6cb2b260d1ecef5f9a6bcab04ad86a490f2c23aa7e48b52e52de6bd06e9d47",
+          "tratamento": "original"
+        },
+        "legendas.mjs": {
+          "noContainer": "328f86c77b0a2e1139e248a87e7df7839387a1921a29b64fbe28e23876031478",
+          "noPacote": "328f86c77b0a2e1139e248a87e7df7839387a1921a29b64fbe28e23876031478",
+          "tratamento": "original"
+        },
+        "maestros.mjs": {
+          "noContainer": "ac922e8926d2ec20e0f9375f9f20631b9fec188390b1d1cc7a961d1065d65ef0",
+          "noPacote": "ac922e8926d2ec20e0f9375f9f20631b9fec188390b1d1cc7a961d1065d65ef0",
+          "tratamento": "original"
+        },
+        "medir-pedidos.mjs": {
+          "noContainer": "90187aea769690f026300956d49c640c66bdb5f89e54747fac93d7bf877c5aef",
+          "noPacote": "90187aea769690f026300956d49c640c66bdb5f89e54747fac93d7bf877c5aef",
+          "tratamento": "original"
+        },
+        "memoria.mjs": {
+          "noContainer": "1ff8217fce91c6b89bb26b0cbc930669ff4da9deb6711ea68fa40383fe423b3d",
+          "noPacote": "1ff8217fce91c6b89bb26b0cbc930669ff4da9deb6711ea68fa40383fe423b3d",
+          "tratamento": "original"
+        },
+        "montagem.mjs": {
+          "noContainer": "aba7452cd51591f7764b1afe5f766508759cab6a236c3ba089c0175d276b877f",
+          "noPacote": "aba7452cd51591f7764b1afe5f766508759cab6a236c3ba089c0175d276b877f",
+          "tratamento": "original"
+        },
+        "motor.mjs": {
+          "noContainer": "8760003c388653ae9a2834250b2a86ded8673126247b5693ffbfd0bf3b113288",
+          "noPacote": "8760003c388653ae9a2834250b2a86ded8673126247b5693ffbfd0bf3b113288",
+          "tratamento": "original"
+        },
+        "observador.mjs": {
+          "noContainer": "5a101ab5c61267abd28656ab58a1acb50ed25bee0c47145f8df2858c910f668d",
+          "noPacote": "5a101ab5c61267abd28656ab58a1acb50ed25bee0c47145f8df2858c910f668d",
+          "tratamento": "original"
+        },
+        "package-lock.json": {
+          "noContainer": "3153ea5c2eb460ee6d5a4a57ee11fc3086884241abe47524a0f685975e5f820f",
+          "noPacote": "3153ea5c2eb460ee6d5a4a57ee11fc3086884241abe47524a0f685975e5f820f",
+          "tratamento": "original"
+        },
+        "package.json": {
+          "noContainer": "9266597398022e351c2c1b70ef887cd92098da89426faf7fdd309948f4b1f548",
+          "noPacote": "9266597398022e351c2c1b70ef887cd92098da89426faf7fdd309948f4b1f548",
+          "tratamento": "original"
+        },
+        "pedidos-trabalho.mjs": {
+          "noContainer": "f0c1901b5a39ae3d26c3888c902d70592b2d51b3eb896384897057a076f8f31b",
+          "noPacote": "f0c1901b5a39ae3d26c3888c902d70592b2d51b3eb896384897057a076f8f31b",
+          "tratamento": "original"
+        },
+        "processo.html": {
+          "noContainer": "d800e98c5506ce390c3d69ad0531e2f7b972c92803f62a266b779f0a1ba72461",
+          "noPacote": "d800e98c5506ce390c3d69ad0531e2f7b972c92803f62a266b779f0a1ba72461",
+          "tratamento": "original"
+        },
+        "projetos.mjs": {
+          "noContainer": "319db188250c715e1e088cd5c62e7ee7650b2521580d7f3d2896e462e39d4d11",
+          "noPacote": "319db188250c715e1e088cd5c62e7ee7650b2521580d7f3d2896e462e39d4d11",
+          "tratamento": "original"
+        },
+        "reescrita.mjs": {
+          "noContainer": "68cbce1afd8e784e10b0e6a8786d757eea6051462b7dac5dd261d154fcb2bb39",
+          "noPacote": "68cbce1afd8e784e10b0e6a8786d757eea6051462b7dac5dd261d154fcb2bb39",
+          "tratamento": "original"
+        },
+        "refacao-demo.mjs": {
+          "noContainer": "5927f56599bf58b1310478c74464ab656704dbb0a2c9f958a541506f13b22e18",
+          "noPacote": "5927f56599bf58b1310478c74464ab656704dbb0a2c9f958a541506f13b22e18",
+          "tratamento": "original"
+        },
+        "repeticao.mjs": {
+          "noContainer": "9d514f4a1716609617fcd6d80bec8aff08a525f52bf73db309785c66bfa86679",
+          "noPacote": "9d514f4a1716609617fcd6d80bec8aff08a525f52bf73db309785c66bfa86679",
+          "tratamento": "original"
+        },
+        "reserva-modelo.mjs": {
+          "noContainer": "6379d1d410062c615dd6c2f80fd933e82949b913facb048012c32d8e844c6fe8",
+          "noPacote": "6379d1d410062c615dd6c2f80fd933e82949b913facb048012c32d8e844c6fe8",
+          "tratamento": "original"
+        },
+        "retomar-ensaios.mjs": {
+          "noContainer": "18ca7ca18bb58e7b577c5f8af9e9bc6ddac36475cdff7e58d37d367ac7d7b8bc",
+          "noPacote": "18ca7ca18bb58e7b577c5f8af9e9bc6ddac36475cdff7e58d37d367ac7d7b8bc",
+          "tratamento": "original"
+        },
+        "saude-executor.mjs": {
+          "noContainer": "db20ab57af7804b01c74357c521b9669a5a2770edffdb1204f9aa3bf948a1644",
+          "noPacote": "db20ab57af7804b01c74357c521b9669a5a2770edffdb1204f9aa3bf948a1644",
+          "tratamento": "original"
+        },
+        "servidor.mjs": {
+          "noContainer": "534a9778bf6bfa174620b05cfb9cd6d9b6305511dbca5627d0fbb6cd25c534d3",
+          "noPacote": "534a9778bf6bfa174620b05cfb9cd6d9b6305511dbca5627d0fbb6cd25c534d3",
+          "tratamento": "original"
+        },
+        "supervisao.html": {
+          "noContainer": "6d98126737f2983c4cfa178dbcb2277d7ff3d090de3bc3b77283f27ec9ad68ee",
+          "noPacote": "6d98126737f2983c4cfa178dbcb2277d7ff3d090de3bc3b77283f27ec9ad68ee",
+          "tratamento": "original"
+        },
+        "tempos-montagem.mjs": {
+          "noContainer": "c7b645413a03422e0c2a315d5b09f9cafee9b07e843a4a00e93b563da92bb855",
+          "noPacote": "c7b645413a03422e0c2a315d5b09f9cafee9b07e843a4a00e93b563da92bb855",
+          "tratamento": "original"
+        },
+        "troca-de-foto.mjs": {
+          "noContainer": "f718f1b597bda81a5dbf817b1ab19f134b350034c7c560e9d066862c47f9eea3",
+          "noPacote": "f718f1b597bda81a5dbf817b1ab19f134b350034c7c560e9d066862c47f9eea3",
+          "tratamento": "original"
+        },
+        "uso-ensaios.mjs": {
+          "noContainer": "492e5afb5c26c9f6ea4a1fbbd45ae28aa43fe8d9316c164f56b1d43d18bde252",
+          "noPacote": "492e5afb5c26c9f6ea4a1fbbd45ae28aa43fe8d9316c164f56b1d43d18bde252",
+          "tratamento": "original"
+        },
+        "regras.json": {
+          "noContainer": "58ca8258790ffbb7a80c1b71ced66b0d2927c99c04179543ce915f5aabdf7105",
+          "noPacote": "58ca8258790ffbb7a80c1b71ced66b0d2927c99c04179543ce915f5aabdf7105",
+          "tratamento": "regras fixas da agência"
+        }
+      },
+      "jsonDoAcervoOmitidos": [
+        "aluparts.json",
+        "apresentacao/entrada.json",
+        "apresentacao/historico.json",
+        "apresentacao/mes.json",
+        "apresentacao/passagem-flow.json",
+        "belmonte.json",
+        "carteira-teste/casos.json",
+        "carteira-teste/reserva-lar.json",
+        "carteira-teste/reservas-editoriais.json",
+        "carteira-teste/work/multicliente/bases-verificadas.json",
+        "carteira-teste/work/multicliente/catalogo.json",
+        "carteira-teste/work/multicliente/cobertura-arquivada.json",
+        "carteira-teste/work/multicliente/conversas.json",
+        "carteira-teste/work/multicliente/formularios-verificados.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c15-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c15-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c15-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c17-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c17-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c17-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c18-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c18-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c18-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c19-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c19-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c19-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c22-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c22-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c22-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c23-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c23-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c23-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c4-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c4-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c4-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c54-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c54-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c54-reportei.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c55-dropbox.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c55-ekyte.json",
+        "carteira-teste/work/multicliente/rodada-dezembro/c55-reportei.json",
+        "observacao-arte/recibo.json"
+      ]
+    },
+    "carteira-homologacao": {
+      "implantacao": "a3df4188-3d43-450d-a493-6dca9e2de9e3",
+      "arquivos": {
+        "Dockerfile": {
+          "noContainer": "08b4a53afc6431e2bd272d5f1679a0f7f06c192fa115a3547141bfc7926a8126",
+          "noPacote": "08b4a53afc6431e2bd272d5f1679a0f7f06c192fa115a3547141bfc7926a8126",
+          "tratamento": "original"
+        },
+        "carteira.html": {
+          "noContainer": "e3b43441e6f86555dc805ec7a22f73f854af9b24824419e9a166c086f9ab247d",
+          "noPacote": "e3b43441e6f86555dc805ec7a22f73f854af9b24824419e9a166c086f9ab247d",
+          "tratamento": "original"
+        },
+        "carteira.js": {
+          "noContainer": "f515eb775c869e8e0d22330af1f276b780424e87de5dfdd5ef9afb1315a1b823",
+          "noPacote": "f515eb775c869e8e0d22330af1f276b780424e87de5dfdd5ef9afb1315a1b823",
+          "tratamento": "original"
+        },
+        "gateway.cjs": {
+          "noContainer": "3a8ee05773d52b0ff859af13a1ef6030985906954a4e6e5c5b9d4f5b17222b48",
+          "noPacote": "3a8ee05773d52b0ff859af13a1ef6030985906954a4e6e5c5b9d4f5b17222b48",
+          "tratamento": "original"
+        },
+        "infer.mjs": {
+          "noContainer": "ebab4ec97ab0aeeaf851218ecdcab18338fd37d355323d619e2c1c73d765abc1",
+          "noPacote": "ebab4ec97ab0aeeaf851218ecdcab18338fd37d355323d619e2c1c73d765abc1",
+          "tratamento": "original"
+        },
+        "package-lock.json": {
+          "noContainer": "9bb2b52e69c5a7584dfc241d4e3052b6d3ffc35c6861eafc47b0382b76b4499e",
+          "noPacote": "9bb2b52e69c5a7584dfc241d4e3052b6d3ffc35c6861eafc47b0382b76b4499e",
+          "tratamento": "original"
+        },
+        "package.json": {
+          "noContainer": "9266597398022e351c2c1b70ef887cd92098da89426faf7fdd309948f4b1f548",
+          "noPacote": "9266597398022e351c2c1b70ef887cd92098da89426faf7fdd309948f4b1f548",
+          "tratamento": "original"
+        },
+        "runtime.cjs": {
+          "noContainer": "bc6dabab6aa05b4290e8f679904492c7a40525e5fa17f8dfa2b67fd2bd24a720",
+          "noPacote": "bc6dabab6aa05b4290e8f679904492c7a40525e5fa17f8dfa2b67fd2bd24a720",
+          "tratamento": "original"
+        },
+        "work/conector-leitura.cjs": {
+          "noContainer": "fe85769f3f86cffbd7c3901921b6497d30d4748b7aa7e1ddac45dcc60ed7ee59",
+          "noPacote": "fe85769f3f86cffbd7c3901921b6497d30d4748b7aa7e1ddac45dcc60ed7ee59",
+          "tratamento": "original"
+        },
+        "work/consulta-editorial.cjs": {
+          "noContainer": "d06ab8fc079bee9083dd1c814e5dfe6aa050f67e8171524fb2e75682149c1ee5",
+          "noPacote": "d06ab8fc079bee9083dd1c814e5dfe6aa050f67e8171524fb2e75682149c1ee5",
+          "tratamento": "original"
+        },
+        "work/multicliente/afirmacoes.cjs": {
+          "noContainer": "b59caedfc2f018578c20ea5b74959d8fbfbba462946c77f3f00732127a707dac",
+          "noPacote": "b59caedfc2f018578c20ea5b74959d8fbfbba462946c77f3f00732127a707dac",
+          "tratamento": "original"
+        },
+        "work/multicliente/auditoria-ficha.cjs": {
+          "noContainer": "e46692c8fa1987834357ce94c5adfec7e54a876eae6c0e28986fd6c1537d8633",
+          "noPacote": "e46692c8fa1987834357ce94c5adfec7e54a876eae6c0e28986fd6c1537d8633",
+          "tratamento": "original"
+        },
+        "work/multicliente/avulsa.cjs": {
+          "noContainer": "f263db5c99f478fc8ebeccaee807e827d6405055e72a4d9c16290a1226157636",
+          "noPacote": "f263db5c99f478fc8ebeccaee807e827d6405055e72a4d9c16290a1226157636",
+          "tratamento": "original"
+        },
+        "work/multicliente/bastidores.cjs": {
+          "noContainer": "45affbb839408c9c66c9a81e465ca3a6a9b20bbf9694060aa2018678f204fd01",
+          "noPacote": "45affbb839408c9c66c9a81e465ca3a6a9b20bbf9694060aa2018678f204fd01",
+          "tratamento": "original"
+        },
+        "work/multicliente/busca-ampliada.cjs": {
+          "noContainer": "f355d614d892855cfa61d62a9b26395d051d9515c94c03c6340d906dd7063dc6",
+          "noPacote": "f355d614d892855cfa61d62a9b26395d051d9515c94c03c6340d906dd7063dc6",
+          "tratamento": "original"
+        },
+        "work/multicliente/buscar-avulsa.cjs": {
+          "noContainer": "f5ccde35aeb4f70401d33f0d0b6e637b6c3e09f7e83eaf7f5d4091da12e5954b",
+          "noPacote": "f5ccde35aeb4f70401d33f0d0b6e637b6c3e09f7e83eaf7f5d4091da12e5954b",
+          "tratamento": "original"
+        },
+        "work/multicliente/clientes.cjs": {
+          "noContainer": "e05607f7f4b3cbeecce64a4c832e90d0ab70a379864c0e0f0d49527b3a29f4c1",
+          "noPacote": "e05607f7f4b3cbeecce64a4c832e90d0ab70a379864c0e0f0d49527b3a29f4c1",
+          "tratamento": "original"
+        },
+        "work/multicliente/cobertura.cjs": {
+          "noContainer": "bdbb682965cfb63aee2d55c68a734bd1ab745edc008a09bc5de67ac8b914f154",
+          "noPacote": "32f6a1ba75cad7834897d040811eb1f12cb80f7442643477599646d91de3e6b6",
+          "tratamento": "adaptado para distribuição"
+        },
+        "work/multicliente/coletar.cjs": {
+          "noContainer": "f47712f310a402438240129ce7e4965afc099761cd89bf281b9e2fa57386bb15",
+          "noPacote": "f47712f310a402438240129ce7e4965afc099761cd89bf281b9e2fa57386bb15",
+          "tratamento": "original"
+        },
+        "work/multicliente/comparar-enfoques.cjs": {
+          "noContainer": "1dd79cce11d9d735970c246980abe5242b3e4eb8b960cfb0ec45be179851dcdd",
+          "noPacote": "1dd79cce11d9d735970c246980abe5242b3e4eb8b960cfb0ec45be179851dcdd",
+          "tratamento": "original"
+        },
+        "work/multicliente/editor.cjs": {
+          "noContainer": "83f161019f93e035dda61bfad00780450c4df581e1d38e93806312947f2fadb5",
+          "noPacote": "83f161019f93e035dda61bfad00780450c4df581e1d38e93806312947f2fadb5",
+          "tratamento": "original"
+        },
+        "work/multicliente/escopo.cjs": {
+          "noContainer": "c7ee5e0e282fb09dabf61e67b8cfd8e102c2d43642be28a2749314e213283e52",
+          "noPacote": "c7ee5e0e282fb09dabf61e67b8cfd8e102c2d43642be28a2749314e213283e52",
+          "tratamento": "original"
+        },
+        "work/multicliente/etapas.cjs": {
+          "noContainer": "a76e6060fa02c3847db92c3ba07ac5e550c78b92d8a103b2cf6292ff85dfce47",
+          "noPacote": "a76e6060fa02c3847db92c3ba07ac5e550c78b92d8a103b2cf6292ff85dfce47",
+          "tratamento": "original"
+        },
+        "work/multicliente/fidelidade.cjs": {
+          "noContainer": "265fc68a7a591b24d3b33dc53b64e8e1644753f9c43f006f7d6370d1c3f7d750",
+          "noPacote": "265fc68a7a591b24d3b33dc53b64e8e1644753f9c43f006f7d6370d1c3f7d750",
+          "tratamento": "original"
+        },
+        "work/multicliente/fontes.cjs": {
+          "noContainer": "d9a204bb1a0fe15dbc82c70c50efb9606d36217da5f0bbb42cd2028a95f223b8",
+          "noPacote": "d9a204bb1a0fe15dbc82c70c50efb9606d36217da5f0bbb42cd2028a95f223b8",
+          "tratamento": "original"
+        },
+        "work/multicliente/formatos.cjs": {
+          "noContainer": "173b063c14dec560f19ce714200d31d9f2ddc435c6b02aa6c7199f5cc86c02f0",
+          "noPacote": "173b063c14dec560f19ce714200d31d9f2ddc435c6b02aa6c7199f5cc86c02f0",
+          "tratamento": "original"
+        },
+        "work/multicliente/historico.cjs": {
+          "noContainer": "56bd97ca2853b589677e2ffb312bdb5af4db4d7e1216d34c9913993090c71f24",
+          "noPacote": "56bd97ca2853b589677e2ffb312bdb5af4db4d7e1216d34c9913993090c71f24",
+          "tratamento": "original"
+        },
+        "work/multicliente/historicos.cjs": {
+          "noContainer": "0692b57548f4f3f983ccf5392da146203c939a03fb9335ef441d7ff8b8ce5960",
+          "noPacote": "0692b57548f4f3f983ccf5392da146203c939a03fb9335ef441d7ff8b8ce5960",
+          "tratamento": "original"
+        },
+        "work/multicliente/ler-arte.cjs": {
+          "noContainer": "b7bfb23c3360c271ddabad5895bea9ec47f66f5855beff2dbc520280dcbd5b37",
+          "noPacote": "b7bfb23c3360c271ddabad5895bea9ec47f66f5855beff2dbc520280dcbd5b37",
+          "tratamento": "original"
+        },
+        "work/multicliente/ler-documento.py": {
+          "noContainer": "a34a3a1e12b033a8532c20373e2a8840e84a3038e91642a7408b9494d7cc3bc0",
+          "noPacote": "a34a3a1e12b033a8532c20373e2a8840e84a3038e91642a7408b9494d7cc3bc0",
+          "tratamento": "original"
+        },
+        "work/multicliente/prazos.cjs": {
+          "noContainer": "cf325081d2fbd62c99a398c792b606c44db3fcd7384c427f1d668a0599ecc4dc",
+          "noPacote": "cf325081d2fbd62c99a398c792b606c44db3fcd7384c427f1d668a0599ecc4dc",
+          "tratamento": "original"
+        },
+        "work/multicliente/redacao-conta.cjs": {
+          "noContainer": "1fd83e8c2aa741a2f87cc6e38540548911390e4b66a48a4bf1fff3795bd571fb",
+          "noPacote": "1fd83e8c2aa741a2f87cc6e38540548911390e4b66a48a4bf1fff3795bd571fb",
+          "tratamento": "original"
+        },
+        "work/multicliente/reunioes.cjs": {
+          "noContainer": "18a15e1bc47c198059e5fb668c378b968249a6e43558b7b80eb6624b938995e6",
+          "noPacote": "18a15e1bc47c198059e5fb668c378b968249a6e43558b7b80eb6624b938995e6",
+          "tratamento": "original"
+        },
+        "work/multicliente/revisao-linguagem.cjs": {
+          "noContainer": "9ff2f5a9e1324a8c0a912c1905b87b33880d34e4693998e55c484fa9a7f73182",
+          "noPacote": "9ff2f5a9e1324a8c0a912c1905b87b33880d34e4693998e55c484fa9a7f73182",
+          "tratamento": "original"
+        },
+        "work/multicliente/ritmo-mensal.cjs": {
+          "noContainer": "4ec19d08070814a31153ba5a569824104bd6277cc6d6d5d44a4646d540eed242",
+          "noPacote": "4ec19d08070814a31153ba5a569824104bd6277cc6d6d5d44a4646d540eed242",
+          "tratamento": "original"
+        },
+        "work/multicliente/rotas.cjs": {
+          "noContainer": "ff5406143de9366266fcfa09725402d563bc342cc438d1234fded956c3cb359f",
+          "noPacote": "ff5406143de9366266fcfa09725402d563bc342cc438d1234fded956c3cb359f",
+          "tratamento": "original"
+        },
+        "work/multicliente/store.cjs": {
+          "noContainer": "9b7f3f865b4fa612df075829be6349d3d797637340454ba4662e49740d464f15",
+          "noPacote": "9b7f3f865b4fa612df075829be6349d3d797637340454ba4662e49740d464f15",
+          "tratamento": "original"
+        },
+        "work/multicliente/worker.cjs": {
+          "noContainer": "7ab10573a33dd39cfac13a4c7cd08ba7d970903e0bae06734c09885feacae0f8",
+          "noPacote": "7ab10573a33dd39cfac13a4c7cd08ba7d970903e0bae06734c09885feacae0f8",
+          "tratamento": "original"
+        },
+        "work/site/revisao-texto.cjs": {
+          "noContainer": "1679c2c7489871a6eeb5ea12e65495203987ea0d15f0ef47fb860b6e6205cad0",
+          "noPacote": "1679c2c7489871a6eeb5ea12e65495203987ea0d15f0ef47fb860b6e6205cad0",
+          "tratamento": "original"
+        }
+      },
+      "jsonDoAcervoOmitidos": [
+        "work/multicliente/bases-verificadas.json",
+        "work/multicliente/catalogo.json",
+        "work/multicliente/conversas.json",
+        "work/multicliente/rodada-dezembro/c15-dropbox.json",
+        "work/multicliente/rodada-dezembro/c15-ekyte.json",
+        "work/multicliente/rodada-dezembro/c15-reportei.json",
+        "work/multicliente/rodada-dezembro/c17-dropbox.json",
+        "work/multicliente/rodada-dezembro/c17-ekyte.json",
+        "work/multicliente/rodada-dezembro/c17-reportei.json",
+        "work/multicliente/rodada-dezembro/c18-dropbox.json",
+        "work/multicliente/rodada-dezembro/c18-ekyte.json",
+        "work/multicliente/rodada-dezembro/c18-reportei.json",
+        "work/multicliente/rodada-dezembro/c19-dropbox.json",
+        "work/multicliente/rodada-dezembro/c19-ekyte.json",
+        "work/multicliente/rodada-dezembro/c19-reportei.json",
+        "work/multicliente/rodada-dezembro/c22-dropbox.json",
+        "work/multicliente/rodada-dezembro/c22-ekyte.json",
+        "work/multicliente/rodada-dezembro/c22-reportei.json",
+        "work/multicliente/rodada-dezembro/c23-dropbox.json",
+        "work/multicliente/rodada-dezembro/c23-ekyte.json",
+        "work/multicliente/rodada-dezembro/c23-reportei.json",
+        "work/multicliente/rodada-dezembro/c4-dropbox.json",
+        "work/multicliente/rodada-dezembro/c4-ekyte.json",
+        "work/multicliente/rodada-dezembro/c4-reportei.json",
+        "work/multicliente/rodada-dezembro/c54-dropbox.json",
+        "work/multicliente/rodada-dezembro/c54-ekyte.json",
+        "work/multicliente/rodada-dezembro/c54-reportei.json",
+        "work/multicliente/rodada-dezembro/c55-dropbox.json",
+        "work/multicliente/rodada-dezembro/c55-ekyte.json",
+        "work/multicliente/rodada-dezembro/c55-reportei.json"
+      ]
+    },
+    "caderno": {
+      "implantacao": "ba8dc39e-9768-4b5f-8e5b-d5628a6f331d",
+      "arquivos": {
+        "historico-mensal.cjs": {
+          "noContainer": "c700a99ee3363573e566d752e6986c9a0fd748df211c2848177b777330fed293",
+          "noPacote": "c700a99ee3363573e566d752e6986c9a0fd748df211c2848177b777330fed293",
+          "tratamento": "original"
+        },
+        "index.html": {
+          "noContainer": "52964910a07738882e110a28dbd24d9f7c34d5a6eb1aaef76a648dd930f4f2b1",
+          "noPacote": "e661914d11b8e2f6d8f52815607a842532881686c21aaea673826e5d93faf911",
+          "tratamento": "adaptado para distribuição"
+        },
+        "revisao-texto.cjs": {
+          "noContainer": "1679c2c7489871a6eeb5ea12e65495203987ea0d15f0ef47fb860b6e6205cad0",
+          "noPacote": "1679c2c7489871a6eeb5ea12e65495203987ea0d15f0ef47fb860b6e6205cad0",
+          "tratamento": "original"
+        },
+        "service.cjs": {
+          "noContainer": "431ee93e38a3a4724fc2c6a6712a046688749c2507f8641576fb4d71d7b21eed",
+          "noPacote": "431ee93e38a3a4724fc2c6a6712a046688749c2507f8641576fb4d71d7b21eed",
+          "tratamento": "original"
+        },
+        "studio.html": {
+          "noContainer": "4844acad07d7cfa88776af3bd0ca5be979030aaffbc90a0abbe9782fb0ae5c75",
+          "noPacote": "4844acad07d7cfa88776af3bd0ca5be979030aaffbc90a0abbe9782fb0ae5c75",
+          "tratamento": "original"
+        },
+        "studio.js": {
+          "noContainer": "1cf3db2ccc17f359625e3b24af82d3597703788d172798f4e099a2f0600fea69",
+          "noPacote": "1cf3db2ccc17f359625e3b24af82d3597703788d172798f4e099a2f0600fea69",
+          "tratamento": "original"
+        },
+        "texto-legado.cjs": {
+          "noContainer": "0561eff99dad150312896723f512aea4788a29d123936f860d2a44cd6c52af04",
+          "noPacote": "0561eff99dad150312896723f512aea4788a29d123936f860d2a44cd6c52af04",
+          "tratamento": "original"
+        },
+        "oem437.json": {
+          "noContainer": "9eba5cec03237219feafabdd1bf1000c1248aa4e25645be921e4e6217784f1ad",
+          "noPacote": "9eba5cec03237219feafabdd1bf1000c1248aa4e25645be921e4e6217784f1ad",
+          "tratamento": "tabela de codificação"
+        }
+      },
+      "jsonDoAcervoOmitidos": [
+        "base.json",
+        "planning-evidence.json",
+        "voz-selma.json"
+      ]
+    }
+  },
+  "ensaio": {
+    "atividade-do-agente.mjs": {
+      "local": "376481bf1725871bfd23210b8f1e735ec02acadc2cce802d810e8dc262933cb0",
+      "publicado": "3d65961638eb383630d653bf45ed707736e777189e993ec906164d00b9efb670"
+    },
+    "candidatos.mjs": {
+      "local": "3a0dd2b3ab16d6a08e23da6caf3fe0ae86e273d338144b5cc45d28313c87a627",
+      "publicado": "9c44934f445f481c8869757cebf3e20bf081560b745c400f52c6f3530e7b6c71"
+    },
+    "conferencia.mjs": {
+      "local": "af89756afe19a6d2a1e8f8d058c4bd39223404c497d858cb45f4e7d983dc7503",
+      "publicado": "1c906341d569d3adab4125f10fc1ca771604f37b2dc79f5dc23f59c98215f71b"
+    },
+    "equipe.html": {
+      "local": "2c43fefa5044badb748db31dddf6ff0afbadd8ecdf85ad04b7362c02995476bd",
+      "publicado": "a2558f0c6d7d36ea188983caaeb4a8bb98cc52fa8b3827b5b11c2d43fe5850e2"
+    },
+    "legendas.mjs": {
+      "local": "b1666396a31b13b349d3b4a2c4d3dd7db54f0c472c82bbbf1ad5829c682dfda0",
+      "publicado": "328f86c77b0a2e1139e248a87e7df7839387a1921a29b64fbe28e23876031478"
+    },
+    "montagem.mjs": {
+      "local": "112181c6aa2a5f3e08a8790a3650c85b5243678a6c4a3ea348e104f713e0a71d",
+      "publicado": "aba7452cd51591f7764b1afe5f766508759cab6a236c3ba089c0175d276b877f"
+    },
+    "motor.mjs": {
+      "local": "73128a5a4d227b10eaf3c45c1d9e30d3e6b0d364f0a60c73ae523cf96c681a8a",
+      "publicado": "8760003c388653ae9a2834250b2a86ded8673126247b5693ffbfd0bf3b113288"
+    },
+    "pedidos-trabalho.mjs": {
+      "local": "fd1dbe002b7dddf27e17cc8d50c96589d249a017eb37ce24cd1b6dcada70d342",
+      "publicado": "f0c1901b5a39ae3d26c3888c902d70592b2d51b3eb896384897057a076f8f31b"
+    },
+    "reserva-modelo.mjs": {
+      "local": "6f7514d128691a74267d703dcd9e6fd629b2f78de197cc5f4e8366afd934f3b3",
+      "publicado": "6379d1d410062c615dd6c2f80fd933e82949b913facb048012c32d8e844c6fe8"
+    },
+    "supervisao.html": {
+      "local": "35e04b53f8a42661de2f1c40772ad83fcc844da1e7a2aad5ba290bc21326af91",
+      "publicado": "6d98126737f2983c4cfa178dbcb2277d7ff3d090de3bc3b77283f27ec9ad68ee"
+    },
+    "tempos-montagem.mjs": {
+      "local": "8df56a54d980eeea8f7fa28e512d092cf6de356003e92e0082c8787b9bf419ac",
+      "publicado": "c7b645413a03422e0c2a315d5b09f9cafee9b07e843a4a00e93b563da92bb855"
+    },
+    "troca-de-foto.mjs": {
+      "local": "352ed78ec73cb0f6b02db95bea7f2656d6479b9f8366b6c0b294dddbb50e794b",
+      "publicado": "f718f1b597bda81a5dbf817b1ab19f134b350034c7c560e9d066862c47f9eea3"
+    },
+    "uso-ensaios.mjs": {
+      "local": "89586a09aa6bcd2f69fca376aa7309afe146af41e3b419683eb53a8eba8524fa",
+      "publicado": "492e5afb5c26c9f6ea4a1fbbd45ae28aa43fe8d9316c164f56b1d43d18bde252"
+    },
+    "apresentacao/prontidao.html": {
+      "local": "e661914d11b8e2f6d8f52815607a842532881686c21aaea673826e5d93faf911",
+      "publicado": "5398a06e9249ecd51e6541edb9a5dc777a054304b7b6ff8d1042296700fc013f"
+    },
+    "apresentacao/trabalho.html": {
+      "local": "6c5cbc355e06f34bc8d6b53ea35a072b6d632e6a010384dd6037212227ac1399",
+      "publicado": "8fda98306460ee0392671941cf4342f88ec66bb63761bfc97508819cdb738a7b"
+    },
+    "carteira-teste/alinhamento-do-pedido.cjs": {
+      "local": "e9ff0b57afd522868505ca82eda0ea9c54d76fd11151fb33047bf879d57524eb",
+      "publicado": null
+    },
+    "carteira-teste/calendario-entrega.cjs": {
+      "local": "f0c5faf64a22400367b4e434000964a4c2e4d8675384977f5b90456facafcf5d",
+      "publicado": "f50c17d3cf3173419be1707178218471d8d56e961daaa2500ed9d4192cdd08d7"
+    },
+    "carteira-teste/catalogo-planos.cjs": {
+      "local": "be55c0ea807ecb41b10223539cdf3bfd40769662485e63938cae69bd385eecd1",
+      "publicado": "8ca93f0038a9ce68ff1b494bbb06ae28abafa14878d812d8631b21d80ea184cc"
+    },
+    "carteira-teste/comparacao-do-formulario.cjs": {
+      "local": "87bcdbf83a47fe6d20c5b7f8372773115680b48326444d1bca4b35029268d61f",
+      "publicado": "7dd1a378434240fc34c90c7c8830c01f4513dd37a570d962681a863730ba9f58"
+    },
+    "carteira-teste/cronogramas-coletados.cjs": {
+      "local": "be86e1a98f5a284d00cba58d714287447288222ce3b8ef1847a3c1c1d5b14df3",
+      "publicado": null
+    },
+    "carteira-teste/decisao-por-exigencias.cjs": {
+      "local": "8cc813b223ec3bf665a7cd7b3b31df51dbc2a3f9e1a275339c29ac019eb46552",
+      "publicado": null
+    },
+    "carteira-teste/edicao-localizada.cjs": {
+      "local": "8a1a974501d13479d11b429edaa53e706c3ba77f6ba3da63c37facc51a7145f8",
+      "publicado": "15526320d8b78988ebc2bc65b93d4b68218a298d2d53fcf29992db8d023fafd4"
+    },
+    "carteira-teste/entrega-copy.cjs": {
+      "local": "56f142ffa8ee648cfbb7fa835fd8b400adff4d17dc15dd0de4fd6a1f2bba9379",
+      "publicado": "32179fe561072d890cdc3120604cba4a2611ee0b93df991047a6efa20a374774"
+    },
+    "carteira-teste/fontes-do-pedido.cjs": {
+      "local": "d825e336dd042644e96f814284189d247ad5ae6b23956eb80fc7c654190b9f65",
+      "publicado": "221388d44b08e491ad0a8633ed4701bbfb5293a191adda93584584875b0a3538"
+    },
+    "carteira-teste/formato-inferencia.mjs": {
+      "local": "89c169a53dc766032dd4392bd0ea249e34bc859596fd0dc9baa9792d3875d13a",
+      "publicado": "c559c7e91b630834850884b01978646d88277c28f15909e13c01b86eca894412"
+    },
+    "carteira-teste/historico-equipe.cjs": {
+      "local": "16b97ba3a6d3c630ed18ae3a1e6a4a25d69af2b347d557cd29b5f79da5c4f2fc",
+      "publicado": "acd61cab4d3d4e15c085964f3fc0ba919ed7727de7c27325fe430fd826d853b5"
+    },
+    "carteira-teste/infer.mjs": {
+      "local": "61e3fbf7a3c0b1b0fd03a7c9c29f885c24693405ec8ec90c3fbb5ab103af72cb",
+      "publicado": "dbba457d0b73d6bb4118c50d1457194383725f9eb95d090c0e84e2e4976bc2b9"
+    },
+    "carteira-teste/midia-do-pedido.cjs": {
+      "local": "4a5e7f757f71cb4a25ab2291273ac88fefc318e68bf3a9d42fa6c708362350c0",
+      "publicado": "62bcb3569d5327c68787e86580c9702434bb6c4285f6d2fdb8ea7ed821f5f024"
+    },
+    "carteira-teste/orientacoes-redacao.cjs": {
+      "local": "28a8c7d0eeb9af399f74624824420d3ce0624b524563bfac41a110c572dbb616",
+      "publicado": "328db3765e0332e10de954209c4b7272b6163eab0d9baf7ffe032a8de666760d"
+    },
+    "carteira-teste/parecer-da-versao.cjs": {
+      "local": "e77b23ecb51b7137e4434d8294c54d60b467e72ea57a88c4758b3386d77454ed",
+      "publicado": "f3f026d44c6246440c4161cf23c7d80ab898ad890d76f0e4ea43efee802789ec"
+    },
+    "carteira-teste/pedido-trabalho.cjs": {
+      "local": "b07620a5eefb3e5531c4c857cde7313cc957e688b51b0df3feddf8f2efab62d6",
+      "publicado": "ea61f6e2861715604a563b82efececd73617519244660c36b46d344b356d402b"
+    },
+    "carteira-teste/recibo-gerencia.cjs": {
+      "local": "5070bfae3ccbc4cdbfb83bc6120405fa2ab80a8c513cba629877ba2611689691",
+      "publicado": "36fab8260eeba9e3f7a0c778a42a8292463c8e1ef765af176b3d99bba83f8b0f"
+    },
+    "carteira-teste/refacao-gerencial.cjs": {
+      "local": "5c68dd8451c6cb78e59faadccaf5cad36cbbaeeb505cd2b00209b80d6e619ec4",
+      "publicado": "137743929463d27d68d0c036264b72434ae371d5f0b5b901ece1285517a0a616"
+    },
+    "carteira-teste/reserva-editorial.cjs": {
+      "local": "ea43db762c033ccd01c2cbfd2fe480a52c759ad80f7bc33b81f56e3155a5af10",
+      "publicado": "26d1b9a60507d2879ec026282571b2d3362a2fb9fd9d88f92a011d068e9f30e5"
+    },
+    "carteira-teste/revisao-legenda.cjs": {
+      "local": "38158280ef1869ba3f577dfc931af4f4b01c02cfe758518951da374755fccc20",
+      "publicado": "e3a2b22cbe8256f41045d46e459402b446778dac4740196717f4adb89c4830df"
+    },
+    "carteira-teste/selecao-editorial.cjs": {
+      "local": "161cfc4d3a21a4f5c3e8179d7a6076d03bff9b532e1aad0876675a726022f1b5",
+      "publicado": "30407e282194ac16e1ec2641b9d8d7d157a21bf1b224cce03dee6bce2764eb13"
+    },
+    "edicao/ordenar_story.py": {
+      "local": "d0352a0ae1b9f548dd663527a6047a3c029c04cdf4c97ceaf2962cab91b478f9",
+      "publicado": null
+    },
+    "edicao/reposicionar_grupo.py": {
+      "local": "db3025dd503ebabab70394eaf221a13d564be5f08b7c851ba3da0099eba56b3f",
+      "publicado": null
+    },
+    "edicao/substituir_foto.py": {
+      "local": "90dc654d1289a2682ff4f5247e3d93bdf7dc5fbe051fa32620210bf269a4c2ab",
+      "publicado": "b26a7d4817d7b7c5ec9d0e7348c7412310607f420e2b85a2211519b378018d64"
+    },
+    "carteira-teste/work/cache-auditoria.cjs": {
+      "local": "00d6fe44373d962b6e8803b63ee4983fbe057e908c4067cb0dfed38932d81eb4",
+      "publicado": "4e40b2a54adf9cba0bbca1dddc5dd8d91ccf658f1f2217698885082d02366f82"
+    },
+    "carteira-teste/work/consulta-editorial.cjs": {
+      "local": "4589f86cda4f239ced588ff543d1e0ca57cda285a65c3d920042b9b3eae5af54",
+      "publicado": "8085c50c1fecd5970c65d82893f943e15caf6ab9febac5cdcb32fc85131404bc"
+    },
+    "carteira-teste/work/retomada-redacao.cjs": {
+      "local": "1e84c4a4c895034359c88bad177ee41626855bd154b7cda8a86925d6f538169a",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/afirmacoes.cjs": {
+      "local": "aa760575e1b26cf037975d453470ca7c8384a11d3330ba230ddb25c59f6d5099",
+      "publicado": "9ca6a4327e747e0feb8dd87604e51844c61b5d9ab9afb7f5e08d5c76224e8a68"
+    },
+    "carteira-teste/work/multicliente/auditoria-ficha.cjs": {
+      "local": "0d4d57e06dd83a3c2b0b65533afce0e41cc4b7f2ef6475806ee3994e0a6636d4",
+      "publicado": "14cd9c7926418931b761284af50006bd7f8aa003653517f84cb4f7261b18202e"
+    },
+    "carteira-teste/work/multicliente/avulsa.cjs": {
+      "local": "e8643216bc3b8e060d4ee1fdf32f86aab89d5cdc36c8e648c1db1a5ce8b35f23",
+      "publicado": "d341e669f99a2160fd39e54141bd31186d6fa7510562b3bf32aa86ef984314e0"
+    },
+    "carteira-teste/work/multicliente/buscar-avulsa.cjs": {
+      "local": "96c5a66cc4b13f5d094d0150fe093db1650853ba09239d6b1016ee955b05bc8b",
+      "publicado": "f5ccde35aeb4f70401d33f0d0b6e637b6c3e09f7e83eaf7f5d4091da12e5954b"
+    },
+    "carteira-teste/work/multicliente/calendario-etapas.cjs": {
+      "local": "8b51bd02b087fc24502759490f7f04642f98415911aa89a0d19014e1fe2a659c",
+      "publicado": "0a3d4f1d4e613e854502955445233fc2225075883e5c7ca6906ee79d54833ea0"
+    },
+    "carteira-teste/work/multicliente/chamadas-no-historico.cjs": {
+      "local": "4330410c4f60bd464023a1bb5884569bccaa0f3f772ea3c3b037bf401963f48d",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/comparacao-mensal-em-partes.cjs": {
+      "local": "93e3a6ab58ccf8814face5021ebf0ab87295a628230d38de448b720c2fa374df",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/conflito-enquete.cjs": {
+      "local": "08100dc85ee8aa4fc2e0205e516dd08d9dee228f6c9efe84df78c3561764c91d",
+      "publicado": "eea97a2a9ac90631d7ee2eca0130664a63fa91d959059f58825a8d9cde6cc638"
+    },
+    "carteira-teste/work/multicliente/cortes-do-video.cjs": {
+      "local": "7946a53b001fe7d51ee30189e5b574bb23cf14598ee8ba37daba4e697c4ef8e5",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/data-da-comemoracao.cjs": {
+      "local": "14685e306acf83347c4e743f1aae8c521061b562a1a7a463d6fd1fea3eafe380",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/editor.cjs": {
+      "local": "7b4d8bf5d44c5377a43c4b75228b2b007892a14929f790c6cf5efdcf53790e44",
+      "publicado": "f53f296bbb75a656327c0e7409d48d1bfc7a1aed6061da7763a3c7a88337ca70"
+    },
+    "carteira-teste/work/multicliente/email.cjs": {
+      "local": "eceb81590ecee4b519f01b0213c2e1fbda59076288454d0e9aa06d635e96161b",
+      "publicado": "78e8b2a6f60bcc6c928409c8843763800cb77c8a4d51d2d023fc743dcc4ee228"
+    },
+    "carteira-teste/work/multicliente/escopo.cjs": {
+      "local": "4689ac2182d8955c5a480a354ecb0eeeceb9c1b21e54d7ef302d3be94b47953c",
+      "publicado": "faf09d61f01520dae774fde810dc1a17d92ed2ed2427da332d6465eec082f20a"
+    },
+    "carteira-teste/work/multicliente/fases-do-pedido.cjs": {
+      "local": "5988f5ecce37bcc71d3e0a99f6eed7f7407ca0736b7f4d0bba413cfb5c05fbf7",
+      "publicado": "e60be716c5001b945935d77d0893a45a7ccc6e4786ee5f192a21f4ca03b72045"
+    },
+    "carteira-teste/work/multicliente/fidelidade.cjs": {
+      "local": "506800145b0deea431db6f3633223b45c670349bbb69ed90c3751c3c4a1df845",
+      "publicado": "5030009752859f6c42a32e2e9156d73ee7308a7035307f30079a6e74287105dc"
+    },
+    "carteira-teste/work/multicliente/fontes.cjs": {
+      "local": "b89afc315e2faeb9193fe0d9d2213a795f7195436adea150f8637ae6fd8e348f",
+      "publicado": "fd37e1d4a2eb7380699f14a97c8b5892e841260802046fc8079755d875f77398"
+    },
+    "carteira-teste/work/multicliente/formatos.cjs": {
+      "local": "6ed9c072b1d6cf3ec6834776b6f73affae43a83b88afbfe793d8437f59190d86",
+      "publicado": "80e24878ca7cebc8c11e0362ba6874b52bb35e68ae5e14ac5c3bbb75b0ee7537"
+    },
+    "carteira-teste/work/multicliente/historico.cjs": {
+      "local": "6018af79f1641affc190894bb462e3d447c36ecba48abca7369e663f2a312ed7",
+      "publicado": "6a09d452b171270031ab225b1ce1eb72beb5baf52a38cbae9edad819369abed8"
+    },
+    "carteira-teste/work/multicliente/historicos.cjs": {
+      "local": "5e9b061334ccb778f2b4d16dbe9726e0ba870be2dc2bd47959fe30612c3d734a",
+      "publicado": "70d9965a30282b27f5c5bdd7ebf81978ca78402b73f14e7d196e74588ac9096b"
+    },
+    "carteira-teste/work/multicliente/legenda-do-formulario.cjs": {
+      "local": "4628e4b4747e95152431722a976b4690dc5d68230f90f3607e40c79b2aefe1ff",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/leitura-relatorio.cjs": {
+      "local": "4cb9b3b17b1c13958f16cf12436fba7156aeacfd8c08c3bd1de25a1e852c411a",
+      "publicado": "b24d9f57dfec27bef6ca956716d27d1ab942b0baf2ef17f2931008338e939d82"
+    },
+    "carteira-teste/work/multicliente/material-da-proposta.cjs": {
+      "local": "a02ccfefefa9a1f4142a66500f8642dccf14d9161b9f9fefe99c2b68a9393270",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/pedido-formato.cjs": {
+      "local": "89888f5c10a191ba1f9f37ca7c69e3068e195cf3174d9e7556cdf27d279da7f8",
+      "publicado": "25d9771b8bed47230a4c805410c1db017026db9d6d74349c94b12f2a642de326"
+    },
+    "carteira-teste/work/multicliente/pendencia-operacional.cjs": {
+      "local": "cf913d07d82a687b9b2891e5e18d3550b2fa957eb65b3436f5c9d844e0dabea8",
+      "publicado": "ec61adb4ac82eabf5bf9d5af7091bf50eab8e16c10409ec6ff3289b2905baaa4"
+    },
+    "carteira-teste/work/multicliente/prazos.cjs": {
+      "local": "4bbecbf23a336faae3d1b8f7f6cedb5682f9b2a7207ef19bea1627923568cd68",
+      "publicado": "2e58c96724a9ab1a1e336e30b295ae338f584016211375f479a49aecb76bef18"
+    },
+    "carteira-teste/work/multicliente/provas-ficha.cjs": {
+      "local": "f6ae846354530b6c33cc9ccd44f57df8adde8193c374c4641f79f7ce6c8eab66",
+      "publicado": "4c4e0483c1b31be1a378492030c6007814739a1aa7c68ca753881883e9d1b154"
+    },
+    "carteira-teste/work/multicliente/recibo-auditoria.cjs": {
+      "local": "968af98c3ce1220fdebacdbe94f26ec2ad34dd4f5a5e1e35bac6f5e57c17731c",
+      "publicado": "b40a25efac14ae9fc988a54216de2019378de4d55ff097460692458ca60ffba9"
+    },
+    "carteira-teste/work/multicliente/refacao-documental.cjs": {
+      "local": "1029c069c1c5be856f311f7ae64cbf0644a8ae7b60b0f09bf85c354dbf411312",
+      "publicado": "8a71d580ccbf0467b337352c2d5a51565979b8b904b016fe85e5d464a2bc48d3"
+    },
+    "carteira-teste/work/multicliente/reunioes.cjs": {
+      "local": "9f5adff1263c9f768c97a10127b5065c5ae5aca100af633b01526588d22f75db",
+      "publicado": "18a15e1bc47c198059e5fb668c378b968249a6e43558b7b80eb6624b938995e6"
+    },
+    "carteira-teste/work/multicliente/revisao-linguagem.cjs": {
+      "local": "7d1648997df403058b6b1afdd0ab01818a559ebfd2b11889204cf461c344c2ec",
+      "publicado": "6351b800752c72ad741bd236b1d7b171674ad2517d40b99f282e7d68585f1738"
+    },
+    "carteira-teste/work/multicliente/roteiro-cenas.cjs": {
+      "local": "65dd5101ef916f98ace0fc64e471f7e933fcc7dc5e03e75da9f0cec57ddd183e",
+      "publicado": "989acbce4a88ffaaf1cb42099cf567d70213eefe232b23b4cff594fe83be6c37"
+    },
+    "carteira-teste/work/multicliente/tarefas-citadas.cjs": {
+      "local": "6ac99b7999785bfb367f1c54fb4d2acbd704448c9ce738cab8e09105584f0dfb",
+      "publicado": null
+    },
+    "carteira-teste/work/multicliente/texto-formulario.cjs": {
+      "local": "77db19e47f5c364250023a177a2b5836981ce186ed8b6cca7b245149ccc16125",
+      "publicado": "458120a16b5cc53bb09c9710885f05150c8c7acec22f7fadc9e05cee5dba57b5"
+    },
+    "carteira-teste/work/multicliente/trilha-pedido.cjs": {
+      "local": "9e3f829096f774f119f6ebeb9dc6aeb9d34ac0ac9b7de8df2fb2590762f4f3ad",
+      "publicado": "5327c2b8e505b8aedd4f09d74ba0270d429607ea1edceb1f62de10c530697218"
+    },
+    "carteira-teste/work/multicliente/worker.cjs": {
+      "local": "9b205b78b328b31eceffd03c89d4ea2f65b05e5b0fe2626418a756fb3455ff97",
+      "publicado": "c1940ab72a8a567032d5c679f913079827a66464dde2eecc90af070e4afaa83b"
+    }
+  },
+  "escopo": "Arquivos de aplicação sob /app. Dados operacionais, material de clientes e dependências instaladas ficam fora."
+}
